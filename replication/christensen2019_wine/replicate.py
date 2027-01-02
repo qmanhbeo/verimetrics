@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the ordered logit examples of Christensen (2019) on the wine data.
 
@@ -98,6 +98,13 @@ def aic(fit):
     return -2 * fit.llf + 2 * k
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     fm1 = vm.ologit("rating ~ tempwarm + contactyes", df, vcov="iid")
@@ -181,9 +188,7 @@ def manuscript_table(fm1, fm2, results):
     not list the thresholds, so the thresholds are not in this file."""
     table = vm.etable({"fm1": fm1, "fm2": fm2}, digits=3, stats=("nobs", "ll", "vcov"),
                       labels={"tempwarm": "Temperature: warm", "contactyes": "Contact: yes"})
-    (results / "clm.tex").write_text(
-        table.to_latex(caption="Cumulative link models for the bitterness of wine",
-                       label="tab:wine") + "\n", encoding="utf-8")
+    save_table(table, results / "clm.tex", "Cumulative link models for the bitterness of wine", "tab:wine")
 
 
 if __name__ == "__main__":
