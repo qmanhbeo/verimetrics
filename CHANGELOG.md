@@ -1,8 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [2.3.0] - 2027-01-02
 
-Found by replicating ten more papers and package examples.
+Found by replicating ten more papers and package examples. 2.2.0 was not uploaded to
+PyPI; its changes, listed below, ship in 2.3.0.
 
 ### Fixed: wrong results
 
@@ -40,6 +41,8 @@ Found by replicating ten more papers and package examples.
   scale.
 - `tobit`, `ologit`, `oprobit` and `poisson` now converge fully; estimates could be off
   in the fifth digit.
+- `etable` escapes `<` and `>` in LaTeX (the star note compiled as "p¡0.1"), and draws
+  no stray rule when there are no summary rows.
 
 ### Fixed: crashes
 
@@ -56,10 +59,6 @@ Found by replicating ten more papers and package examples.
   pseudo-inverses of the instruments. `gmm` also scanned the whole sample once per row.
   330,000 rows with 180 instruments now take half a minute.
 
-- `event_study` refuses an omitted period that is not in the data. It used to hold out
-  the first one instead.
-- `etable` escapes `<` and `>` in LaTeX, and draws no stray rule.
-
 ### Changed
 
 - **`iv` and `gmm` leave out redundant instruments and collinear regressors** with a
@@ -73,6 +72,8 @@ Found by replicating ten more papers and package examples.
   instruments. It reproduces the system-GMM output in Roodman (2009) to every printed
   digit of the coefficients. The level equation now uses one lagged difference of `y`,
   as `xtabond2` does for a single `gmm()` option, where it used two.
+- `event_study` refuses an omitted period that is not in the data, as Stata and fixest
+  do. It used to hold out another period instead.
 - `ols` no longer calls ordinary data "near-singular". The check counted a mean far
   from zero (an age, a year) as collinearity. It now warns only when regressors are
   almost collinear with each other.
@@ -90,7 +91,10 @@ Found by replicating ten more papers and package examples.
   (2021), Sun and Abraham (2021), Zeileis, Kleiber and Jackman (2008), and the worked
   examples of Henningsen (tobit), Christensen (ordered logit) and Koenker (quantile
   regression).
-- Most replications also save their tables as LaTeX, built with `vm.etable`.
+- **`etable(...).to_docx(path)` writes Word tables**, with stars, standard errors in
+  parentheses, the summary rows and the note. It needs the optional extra:
+  `pip install verimetrics[docx]`.
+- Most replications also save their tables as LaTeX and Word, built with `vm.etable`.
 
 ## [2.2.0] - 2027-01-02
 
