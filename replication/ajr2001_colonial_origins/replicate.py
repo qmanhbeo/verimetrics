@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.0.2,<3"]
+# dependencies = ["verimetrics>2.2.0,<3", "python-docx"]
 # ///
 """Replicate Table 4 of Acemoglu, Johnson & Robinson (2001) with verimetrics.
 
@@ -134,9 +134,7 @@ def manuscript_tables(panels, results):
         letter, title = titles[panel]
         table = vm.etable(fits, keep=keep[panel], labels=LABELS, digits=2,
                           stats=("nobs", "r2") if panel == "First stage" else ("nobs",))
-        (results / f"table4_panel_{letter}.tex").write_text(
-            table.to_latex(caption=f"Table 4, {title}", label=f"tab:ajr4{letter}") + "\n",
-            encoding="utf-8")
+        save_table(table, results / f"table4_panel_{letter}.tex", f"Table 4, {title}", f"tab:ajr4{letter}")
 
 
 def check(value, printed):
@@ -200,6 +198,13 @@ def to_markdown(estimates, comparison):
               "New Zealand; (5)-(6) without Africa; (7)-(8) with continent dummies; "
               "(9) outcome is log output per worker.")]
     return "\n".join(lines) + "\n"
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():

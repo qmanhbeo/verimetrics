@@ -8,7 +8,7 @@ Training Programs*, Journal of the American Statistical Association 94(448),
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [Table 3](results/table3.tex) built with `vm.etable`,
-  in LaTeX
+  in LaTeX and Word (a `.docx` beside each `.tex`)
 
 **This is a partial replication.** It covers the columns the paper argues
 against: comparing trainees with survey respondents, with and without regression
@@ -25,7 +25,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install "verimetrics>=2.0.2" pyreadr
+pip install "verimetrics[docx]>2.2.0" pyreadr
 python replicate.py
 ```
 

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.0.2,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the regression columns of Table 3 in Dehejia & Wahba (1999).
 
@@ -99,9 +99,7 @@ def manuscript_table(fits):
                       stats=("nobs",))
     results = Path(__file__).resolve().parent / "results"
     results.mkdir(exist_ok=True)
-    (results / "table3.tex").write_text(
-        table.to_latex(caption="Table 3, estimated effect of training on 1978 earnings (dollars)",
-                       label="tab:dw3") + "\n", encoding="utf-8")
+    save_table(table, results / "table3.tex", "Table 3, estimated effect of training on 1978 earnings (dollars)", "tab:dw3")
 
 
 def check(value, printed):
@@ -151,6 +149,13 @@ def write_results(published, estimates, notes):
     (results / "tables.md").write_text("\n".join([*top, *lines, *notes]) + "\n", encoding="utf-8")
     print(top[0].replace("**", ""))
     print(f"Saved to {results}")
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():

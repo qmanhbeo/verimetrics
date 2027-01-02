@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.1.0,<3"]
+# dependencies = ["verimetrics>2.2.0,<3", "python-docx"]
 # ///
 """Replicate Table 3 of Autor, Dorn & Hanson (2013) with verimetrics.
 
@@ -112,8 +112,7 @@ def manuscript_tables(fits):
     labels = {**ROWS, "IV": "Chinese exports to other countries"}
     for name, models, keep, stats, caption in panels:
         table = vm.etable(models, keep=keep, labels=labels, digits=3, stats=stats)
-        (results / f"table3_{name}.tex").write_text(
-            table.to_latex(caption=caption, label=f"tab:adh3_{name}") + "\n", encoding="utf-8")
+        save_table(table, results / f"table3_{name}.tex", caption, f"tab:adh3_{name}")
 
 
 def check(value, printed):
@@ -163,6 +162,13 @@ def write_results(published, estimates, notes):
     (results / "tables.md").write_text("\n".join([*top, *lines, *notes]) + "\n", encoding="utf-8")
     print(top[0].replace("**", ""))
     print(f"Saved to {results}")
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():

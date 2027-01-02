@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.1.0,<3", "pyreadr", "scipy"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "scipy", "python-docx"]
 # ///
 """Replicate Tables 3 and 4 of Card & Krueger (1994) with verimetrics.
 
@@ -162,9 +162,7 @@ def manuscript_table_4(fits):
                       labels={"state": "New Jersey dummy", "gap": "Initial wage gap"})
     results = Path(__file__).resolve().parent / "results"
     results.mkdir(exist_ok=True)
-    (results / "table4.tex").write_text(
-        table.to_latex(caption="Table 4, reduced-form models for the change in employment",
-                       label="tab:ck4") + "\n", encoding="utf-8")
+    save_table(table, results / "table4.tex", "Table 4, reduced-form models for the change in employment", "tab:ck4")
 
 
 def check(value, printed):
@@ -214,6 +212,13 @@ def write_results(published, estimates, notes):
     (results / "tables.md").write_text("\n".join([*top, *lines, *notes]) + "\n", encoding="utf-8")
     print(top[0].replace("**", ""))
     print(f"Saved to {results}")
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():
