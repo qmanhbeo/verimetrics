@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the Poisson and negative binomial fits of Zeileis, Kleiber & Jackman (2008).
 
@@ -167,6 +167,13 @@ def write_results(published, estimates, notes):
     print(f"Saved to {results}")
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     pois, pois_hc, nb = fits(df)
@@ -211,9 +218,7 @@ def manuscript_table_2(pois, pois_hc, nb):
                       keep=[term(t) for t in TERMS], labels=labels, digits=3,
                       stats=("nobs", "ll", "vcov"))
     results = Path(__file__).resolve().parent / "results"
-    (results / "table2.tex").write_text(
-        table.to_latex(caption="Table 2, count regression models for the NMES data",
-                       label="tab:zkj2") + "\n", encoding="utf-8")
+    save_table(table, results / "table2.tex", "Table 2, count regression models for the NMES data", "tab:zkj2")
 
 
 if __name__ == "__main__":
