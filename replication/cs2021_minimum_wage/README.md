@@ -9,7 +9,7 @@ paper's data, so these are the README's numbers, not the paper's tables.
 - **Code:** [replicate.py](replicate.py)
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
-- **Tables for a paper:** built with `vm.etable`, in LaTeX:
+- **Tables for a paper:** built with `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`):
   [group-time ATTs](results/att_gt.tex) and
   [event-study and group aggregations](results/aggregations.tex). The overall
   effects are not in them: `etable` shows coefficients only.
@@ -31,7 +31,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
