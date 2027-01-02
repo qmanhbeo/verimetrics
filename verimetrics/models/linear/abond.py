@@ -191,10 +191,11 @@ class _Panel(NamedTuple):
     entities: list[Any]
     y: np.ndarray
     x: dict[str, np.ndarray]
+    z: dict[str, np.ndarray]
 
 
 def _read_panel(
-    formula: str, data: pd.DataFrame, entity: str, time: str,
+    formula: str, data: pd.DataFrame, entity: str, time: str, instruments: list[str],
 ) -> tuple[str, list[str], _Panel]:
     """Evaluate the formula and lay it out on the entity x period grid.
 
@@ -230,8 +231,14 @@ def _read_panel(
         out[codes, period] = np.where(np.isfinite(v), v, np.nan)
         return out
 
+    z = {}
+    for name in instruments:
+        cols = Formula(f"{name} - 1").get_model_matrix(data, na_action="ignore")
+        if cols.shape[1] != 1:
+            raise SpecificationError(f"instruments: '{name}' must be a single numeric column.")
+        z[name] = grid(cols.iloc[:, 0].to_numpy(dtype=float))
     return y_name, x_cols, _Panel(
-        list(labels), grid(y), {c: grid(X[:, j]) for j, c in enumerate(x_cols)},
+        list(labels), grid(y), {c: grid(X[:, j]) for j, c in enumerate(x_cols)}, z,
     )
 
 
@@ -262,12 +269,34 @@ def _exogenous_columns(
     return {c: named[c] for c in x_cols if c in named}
 
 
+def _instrument_forms(
+    instruments: list[str] | dict[str, str] | None, system: bool,
+) -> dict[str, str]:
+    """Outside instruments, with the form in which each is used."""
+    if isinstance(instruments, str):
+        instruments = [instruments]
+    wanted = (
+        dict(instruments) if isinstance(instruments, dict)
+        else dict.fromkeys(instruments or [], "both")
+    )
+    for name, form in wanted.items():
+        if form not in ("both", "diff", "level", "passthru"):
+            raise SpecificationError(
+                f"instruments['{name}'] = {form!r}: choose 'both', 'diff', 'level' or 'passthru'.")
+        if form == "level" and not system:
+            raise SpecificationError(
+                f"instruments['{name}'] = 'level' needs system=True. To use the level in the "
+                "differenced equation, choose 'passthru'.")
+    return wanted
+
+
 def _dynamic_gmm(
     panel: _Panel,
     y_name: str,
     gmm_cols: list[str],
     iv_cols: dict[str, str],
     x_cols: list[str],
+    z_forms: dict[str, str],
     *,
     system: bool,
     lags: int,
@@ -304,6 +333,11 @@ def _dynamic_gmm(
         usable = np.isfinite(f(panel.y))
         for g in regressors.values():
             usable &= np.isfinite(f(g))
+        for name, form in z_forms.items():
+            if f is diff and form != "level":
+                usable &= np.isfinite(panel.z[name] if form == "passthru" else diff(panel.z[name]))
+            elif f is not diff and form != "diff":
+                usable &= np.isfinite(panel.z[name])
         rows.append(usable)
     if not rows[0].any():
         raise DataError(
@@ -356,6 +390,13 @@ def _dynamic_gmm(
             Z_cols.append(np.where(level, 0.0, v))
         if system and equation in ("both", "level"):
             Z_cols.append(np.where(level, v, 0.0))
+    for name, form in z_forms.items():  # instruments from outside the model
+        plain = panel.z[name][ent, per]
+        if form != "level":
+            v = plain if form == "passthru" else diff(panel.z[name])[ent, per]
+            Z_cols.append(np.where(level, 0.0, v))
+        if system and form != "diff":
+            Z_cols.append(np.where(level, plain, 0.0))
     if system:
         Z_cols.append(level.astype(float))
     if len(Z_cols) < X.shape[1]:
@@ -510,6 +551,7 @@ def abond(
     max_iv_lag: int | None = None,
     step: str = "two-step",
     exogenous: list[str] | dict[str, str] | None = None,
+    instruments: list[str] | dict[str, str] | None = None,
     collapse: bool = True,
     vcov: str | None = None,
     system: bool = False,
@@ -566,6 +608,13 @@ def abond(
         difference in one, its level in the other.  A dict restricts it:
         ``{"C(year)": "level"}`` is ``iv(yr*, equation(level))``, ``"diff"`` the
         opposite.
+    instruments : list of str, or dict, optional
+        Instruments from outside the model, as ``xtabond2``'s ``ivstyle(z)`` for a
+        ``z`` that is not a regressor.  Each enters the differenced equation as its
+        difference, and with ``system=True`` the level equation as its level.
+        ``{"z": "passthru"}`` uses it as it is in the differenced equation too,
+        ``"diff"`` and ``"level"`` in one equation only.  A row where the
+        instrument is missing is left out.
     collapse : bool, default True
         If True, use collapsed instruments (Roodman 2009): one instrument
         per lag depth rather than per lag depth x time period.  This reduces
@@ -628,15 +677,16 @@ def abond(
 
     call = _capture_call(
         formula=formula, entity=entity, time=time, lags=lags,
-        max_iv_lag=max_iv_lag, step=step, exogenous=exogenous,
+        max_iv_lag=max_iv_lag, step=step, exogenous=exogenous, instruments=instruments,
         collapse=collapse, vcov=vcov_token, system=system,
         gmm_lags=gmm_lags, small=small, collinear=collinear,
     )
 
-    y_name, x_cols, panel = _read_panel(formula, data, entity, time)
+    z_forms = _instrument_forms(instruments, system)
+    y_name, x_cols, panel = _read_panel(formula, data, entity, time, list(z_forms))
     iv_cols = _exogenous_columns(exogenous, x_cols, system)
     fit = _dynamic_gmm(
-        panel, y_name, [c for c in x_cols if c not in iv_cols], iv_cols, x_cols,
+        panel, y_name, [c for c in x_cols if c not in iv_cols], iv_cols, x_cols, z_forms,
         system=system, lags=lags, max_iv_lag=max_iv_lag, gmm_lags=gmm_lags, step=step,
         robust=robust, collapse=collapse, small=small, collinear=collinear,
     )

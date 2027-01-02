@@ -38,7 +38,7 @@ _LATEX_STAT_LABELS = {"r2": "$R^2$", "adj_r2": "Adj. $R^2$", "pseudo_r2": "Pseud
 
 def _stat_value(result: Any, key: str) -> Any:
     if key == "nobs":
-        return getattr(result, "nobs", None)
+        return getattr(result, "nobs", getattr(result, "n_obs", None))
     if key == "r2":
         return getattr(result, "r_squared", None)
     if key == "adj_r2":

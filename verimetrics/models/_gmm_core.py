@@ -404,6 +404,13 @@ def estimate_gmm(
         if robust:
             VXZA1 = V1 @ ZtX.T @ A1             # V1 * (ZX' A1)
             V1robust = VXZA1 @ S @ VXZA1.T
+        # An observation fitted exactly, such as the only one of its group when the
+        # groups have dummies, adds nothing to S.  Its dummy's moment then has no
+        # variance and S is singular up to rounding.  Any positive weight keeps that
+        # moment at zero and leaves the other estimates as if the row were dropped.
+        exact = np.abs(e1) <= 1e-10 * np.sqrt(float(e1 @ e1) / n_eq)
+        if exact.any():
+            bread_S = bread_S + sig2 * Z[exact].T @ Z[exact]
         A2, srank = sym_ginv(bread_S)
         G2 = ZtX.T @ A2 @ ZtX
         try:

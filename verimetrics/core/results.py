@@ -1172,8 +1172,7 @@ class NegBinResult(BaseModel):
     Notes
     -----
     ``dispersion`` records which NB flavour was estimated:
-    ``"const"`` (NB2, ``Var = mu + alpha*mu**2``) or ``"mean"`` (NB1,
-    ``Var = mu*(1+alpha)``). ``vcov_backend`` rescales only the cluster/robust
+    ``"nb2"`` (``Var = mu + alpha*mu**2``) or ``"nb1"`` (``Var = mu*(1+alpha)``). ``vcov_backend`` rescales only the cluster/robust
     variance, identical to :class:`CountResult`. See
     ``methodology/limited/nbreg.md``.
     """
@@ -1306,7 +1305,7 @@ class NegBinResult(BaseModel):
         llf_str = f"{self.llf:.4f}" if self.llf is not None and not self._isnan(self.llf) else "N/A"
         dev_str = f"{self.deviance:.4f}" if self.deviance is not None and not self._isnan(self.deviance) else "N/A"
         fe_str = " + ".join(self.fixed_effects) if self.fixed_effects else "(none)"
-        disp_label = "NB2 (Var = mu + alpha*mu^2)" if self.dispersion == "const" else "NB1 (Var = mu*(1+alpha))"
+        disp_label = "NB2 (Var = mu + alpha*mu^2)" if self.dispersion == "nb2" else "NB1 (Var = mu*(1+alpha))"
         header = (
             f"            Negative Binomial Regression Results            \n"
             f"======================================================================\n"

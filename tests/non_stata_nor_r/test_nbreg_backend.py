@@ -47,17 +47,17 @@ def test_input_validation(df_nb, formula, kwargs):
 
 
 def test_dispersion_variants(df_nb):
-    """NB2 pooled keeps an intercept and alpha == 1/theta; NB1 with FE absorbs
-    the intercept and counts the absorbed levels."""
+    """Pooled fits keep an intercept and alpha == 1/theta; absorbed effects replace
+    it and are counted."""
     r2 = nbreg("y ~ x1 + x2", data=df_nb, dispersion="const")
     assert "Intercept" in r2.coefficients.index
-    assert r2.dispersion == "const"
+    assert r2.dispersion == "nb2"
     npt.assert_allclose(r2.theta(), 1.0 / r2.alpha(), rtol=0, atol=1e-12)
 
-    r1 = nbreg("y ~ x1 + x2", data=df_nb, dispersion="mean",
+    r1 = nbreg("y ~ x1 + x2", data=df_nb,
                fixed_effects=["firm", "year"])
     assert "Intercept" not in r1.coefficients.index
-    assert r1.dispersion == "mean"
+    assert nbreg("y ~ x1 + x2", data=df_nb, dispersion="nb1").dispersion == "nb1"
     assert r1.n_absorbed == (df_nb["firm"].nunique() + df_nb["year"].nunique() - 1)
 
     for r in (r1, r2):

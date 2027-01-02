@@ -33,7 +33,7 @@ from verimetrics.models.linear.iv import _warn_once
 from verimetrics.models._gmm_core import estimate_gmm as _estimate_gmm
 from verimetrics.models.linear.iv import _parse_iv_formula
 from verimetrics.core.tidy import stata_table
-from verimetrics.errors import SpecificationError
+from verimetrics.errors import NumericalWarning, SpecificationError
 from verimetrics._internal.formula import prepare_data
 
 
@@ -438,6 +438,16 @@ def _gmm_fit(
         robust_meat=robust_meat, weight=weight, hac_weighting=hac_weighting,
         exog_idx=exog_idx,
     )
+
+    if step == "two-step" and est["srank"] < est["zrank"]:
+        import warnings as _w
+        _w.warn(
+            f"gmm(): the covariance of the {est['zrank']} moments has rank {est['srank']}, for "
+            "example because there are fewer clusters than instruments. The two-step "
+            "estimates rest on a generalised inverse and should not be relied on. Use fewer "
+            "instruments or step='one-step'.",
+            NumericalWarning, stacklevel=3,
+        )
 
     if cov_type == "HAC":
         cov_type = f"HAC({lags})"

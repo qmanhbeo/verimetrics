@@ -12,11 +12,10 @@ import warnings as _warnings
 
 from verimetrics._internal.collinear import check_collinear_arg, report_omitted
 from verimetrics.core.meta import stamp_sample, stamp_omitted
-from verimetrics._internal import errors
 from verimetrics._internal import pyfixest_compat as _pfc
 from verimetrics.core.results import CountResult
-from verimetrics.errors import RowsDroppedWarning, SpecificationError
-from verimetrics._internal.formula import prepare_data
+from verimetrics.errors import SpecificationError
+from verimetrics._internal.formula import design_frame, prepare_data
 
 
 def poisson(
@@ -186,54 +185,31 @@ def _poisson_fit(
         )
 
     # ---- resolve column names from the formula ----
-    lhs = formula.split("~", 1)[0].strip()
     rhs_formula = formula.split("~", 1)[1].strip()
-    x_terms = [t.strip() for t in rhs_formula.split("+") if t.strip() and t.strip() != "1"]
-
-    needed = [lhs, *x_terms, *fe_parts]
-    if isinstance(cluster, str):
-        needed.append(cluster)
-    elif isinstance(cluster, list):
-        needed.extend(cluster)
-    if offset is not None:
-        needed.append(offset)
-    if weights is not None:
-        needed.append(weights)
-    missing = [c for c in dict.fromkeys(needed) if c not in data.columns]
-    if missing:
-        raise errors.missing_column_error(missing[0], data.columns.tolist())
-
-    # ---- drop rows with NA in used columns ----
-    used_cols = list(dict.fromkeys(needed))
-    original_n = len(data)
-    work = data[used_cols].dropna()
-    dropped = original_n - len(work)
-    if dropped > 0:
-        import warnings as _w
-        _w.warn(
-            errors.rows_dropped_warning(
-                dropped, original_n, errors.columns_with_missing(data, used_cols),
-            ),
-            RowsDroppedWarning,
-            stacklevel=3,
-        )
-    if len(work) == 0:
-        raise errors.empty_data_error(
-            original_n, dropped, errors.columns_with_missing(data, used_cols),
-        )
+    used = [*fe_parts, *([cluster] if isinstance(cluster, str) else cluster or []),
+            *(c for c in (offset, weights) if c is not None)]
+    work, lhs, x_terms = design_frame(formula, data, used)
 
     # ---- build pyfixest call ----
     import pyfixest as pf
 
-    fe_suffix = " + ".join(fe_parts)
-    x_part = " + ".join(x_terms)
-    pf_fml = f"{lhs} ~ {x_part} | {fe_suffix}"
+    # Plain column names: pyfixest would parse labels such as np.log(x) again.
+    group = {c: f"_vm_g{i}" for i, c in enumerate(dict.fromkeys(used))}
+    alias = {c: f"_vm_x{i}" for i, c in enumerate(x_terms)}
+    pf_data = pd.DataFrame({
+        "_vm_y": work[lhs].to_numpy(dtype=float),
+        **{v: work[c].to_numpy(dtype=float) for c, v in alias.items()},
+        **{v: work[c].to_numpy() for c, v in group.items()},
+    }, index=work.index)
+    if not x_terms:
+        raise SpecificationError("poisson() requires at least one regressor in the RHS.")
+    pf_fml = f"_vm_y ~ {' + '.join(alias.values())} | {' + '.join(group[c] for c in fe_parts)}"
 
     pf_vcov: Any
     if cluster is not None:
-        cl = cluster if isinstance(cluster, str) else " + ".join(cluster)
-        pf_vcov = {"CRV1": cl}
-        cov_label = f"cluster({cluster})" if isinstance(cluster, str) else "cluster(" + ", ".join(cluster) + ")"
+        names = [cluster] if isinstance(cluster, str) else list(cluster)
+        pf_vcov = {"CRV1": " + ".join(group[c] for c in names)}
+        cov_label = f"cluster({', '.join(names)})"
     else:
         pf_vcov = "iid" if cov_type == "nonrobust" else "hetero"
         cov_label = cov_type
@@ -249,10 +225,10 @@ def _poisson_fit(
         _warnings.filterwarnings("ignore", message=r".*collinear.*")
         fit = pf.fepois(
             pf_fml,
-            data=work,
+            data=pf_data,
             vcov=pf_vcov,
-            offset=offset,
-            weights=weights,
+            offset=group[offset] if offset else None,
+            weights=group[weights] if weights else None,
             ssc=pf_ssc,
             separation_check=separation_check,
             # pyfixest's default (1e-8) leaves the fitted means accurate to
@@ -269,11 +245,10 @@ def _poisson_fit(
     est = work.iloc[np.delete(np.arange(len(work)), _pfc.dropped_positions(fit))]
 
     # ---- extract ----
-    coef_dict = fit.coef().to_dict()
-    se_dict = fit.se().to_dict()
-    tstat_dict = fit.tstat().to_dict()
-    pvalue_dict = fit.pvalue().to_dict()
-    ci_df = fit.confint()
+    label = {v: c for c, v in alias.items()}
+    coef_dict, se_dict, tstat_dict, pvalue_dict = (
+        s.rename(label).to_dict() for s in (fit.coef(), fit.se(), fit.tstat(), fit.pvalue()))
+    ci_df = fit.confint().rename(index=label)
 
     omitted = tuple(str(c) for c in x_terms if str(c) not in coef_dict)
     report_omitted(omitted, collinear=collinear, estimator="poisson()")

@@ -153,3 +153,60 @@ def test_regressor_as_its_own_instrument(df, vcov):
     npt.assert_allclose(r.coefficients["x"], ols.coefficients["x"], rtol=1e-10)
     npt.assert_allclose(r.std_errors["x"], ols.std_errors["x"], rtol=1e-10)
     assert np.isinf(r.first_stage_f["x"]) and np.isinf(r.cragg_donald_stat)
+
+
+@pytest.fixture(scope="module")
+def panel():
+    rng = np.random.default_rng(3)
+    d = pd.DataFrame([(i, t) for i in range(60) for t in range(8)], columns=["id", "t"])
+    d["x"], d["z"] = rng.normal(size=(2, len(d)))
+    d["y"] = d.x + rng.normal(size=len(d)) + d.id.map(dict(enumerate(rng.normal(size=60))))
+    return d
+
+
+@pytest.mark.parametrize("system", [False, True])
+def test_abond_outside_instruments(panel, system):
+    """x instrumenting itself through instruments= is the same as exogenous=."""
+    kw = dict(entity="id", time="t", step="one-step", system=system)
+    ref = vm.abond("y ~ x", panel, exogenous=["x"], **kw)
+    r = vm.abond("y ~ x", panel.assign(own=panel.x), gmm_lags={"x": None},
+                 instruments=["own"], **kw)
+    npt.assert_allclose(r.coefficients, ref.coefficients, rtol=1e-10)
+    npt.assert_allclose(r.std_errors, ref.std_errors, rtol=1e-10)
+    if not system:  # passthru: the caller takes the difference
+        d = panel.assign(dx=panel.groupby("id").x.diff())
+        r = vm.abond("y ~ x", d, gmm_lags={"x": None}, instruments={"dx": "passthru"}, **kw)
+        npt.assert_allclose(r.coefficients, ref.coefficients, rtol=1e-10)
+        with pytest.raises(vm.SpecificationError, match="system=True"):
+            vm.abond("y ~ x", panel, instruments={"z": "level"}, **kw)
+    with pytest.raises(vm.SpecificationError, match="choose"):
+        vm.abond("y ~ x", panel, instruments={"z": "no"}, **kw)
+
+
+def test_abond_outside_instrument_sets_the_sample(panel):
+    """A row without the instrument is left out, but still supplies lags."""
+    kw = dict(entity="id", time="t", step="one-step", exogenous=["x"])
+    late = panel.assign(z=panel.z.where(panel.t >= 5))
+    r = vm.abond("y ~ x", late, instruments={"z": "passthru"}, **kw)
+    assert r.n_obs == 60 * 3
+    table = vm.etable([r, vm.gmm("y ~ 1 | x ~ z", panel)], stats=("nobs",)).to_latex()
+    assert "180" in table and "480" in table
+
+
+@pytest.mark.parametrize("alone", [0, 3])
+def test_two_step_gmm_with_a_group_of_one(df, alone):
+    """The only row of its group is fitted exactly, as if it were not there.
+
+    Its moment has no variance, which used to give coefficients such as 184.
+    """
+    d = df.assign(g=np.where(df.index == 0, alone, 1 + df.index % 2))
+    kw = dict(windmeijer=False)
+    r = vm.gmm("y ~ w + C(g) | x ~ z1 + z2", d, **kw)
+    ref = vm.gmm("y ~ w + C(g) | x ~ z1 + z2", d.iloc[1:], **kw)
+    npt.assert_allclose(r.coefficients[["w", "x"]], ref.coefficients[["w", "x"]], rtol=1e-7)
+    npt.assert_allclose(r.std_errors[["w", "x"]], ref.std_errors[["w", "x"]], rtol=1e-7)
+
+
+def test_two_step_gmm_warns_with_fewer_clusters_than_moments(df):
+    with pytest.warns(vm.NumericalWarning, match="rank"):
+        vm.gmm("y ~ w | x ~ z1 + z2", df.assign(c=df.index % 3), cluster="c")

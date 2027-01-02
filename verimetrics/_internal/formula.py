@@ -7,6 +7,7 @@ from formulaic import Formula
 from verimetrics.errors import DataError, RowsDroppedWarning, SpecificationError
 
 from verimetrics._internal.errors import (
+    columns_with_missing,
     empty_data_error,
     missing_column_error,
     rows_dropped_warning,
@@ -34,6 +35,41 @@ def parse_formula(
         raise empty_data_error(original_n, dropped, cols)
 
     return yy, XX
+
+
+def design_frame(
+    formula: str, data: pd.DataFrame, columns: list[str],
+) -> tuple[pd.DataFrame, str, list[str]]:
+    """The evaluated formula next to other columns of the data, rows complete.
+
+    Returns the frame, the name of its outcome column and those of its regressors,
+    without the intercept.  ``columns`` (fixed effects, clusters, weights) keep
+    their names; a regressor of the same name holds the same numbers.
+    """
+    _validate_columns_in_data(formula, data)
+    for c in columns:
+        if c not in data.columns:
+            raise missing_column_error(c, data.columns.tolist())
+    columns = list(dict.fromkeys(columns))
+    design = Formula(formula).get_model_matrix(data, na_action="drop")
+    if design.lhs.shape[1] != 1:
+        raise SpecificationError(f"{formula!r} must have one outcome.")
+    outcome = str(design.lhs.columns[0])
+    X = design.rhs.drop(columns="Intercept", errors="ignore")
+    frame = pd.concat([design.lhs, X.drop(columns=outcome, errors="ignore")], axis=1)
+    others = [c for c in columns if c not in frame.columns]
+    frame = frame.join(data[others])  # labels are unique: prepare_data() ran first
+    frame = frame.dropna()
+
+    dropped = len(data) - len(frame)
+    used = list(dict.fromkeys([*(str(v) for v in Formula(formula).required_variables), *columns]))
+    if dropped > 0:
+        missing = columns_with_missing(data, [c for c in used if c in data.columns])
+        if frame.empty:
+            raise empty_data_error(len(data), dropped, missing)
+        warnings.warn(
+            rows_dropped_warning(dropped, len(data), missing), RowsDroppedWarning, stacklevel=4)
+    return frame, outcome, [str(c) for c in X.columns]
 
 
 def _validate_columns_in_data(formula: str, data: pd.DataFrame) -> None:
