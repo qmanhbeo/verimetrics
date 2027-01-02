@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate Lee (2008) and Imbens-Kalyanaraman's RD estimates on his data, with verimetrics.
 
@@ -151,10 +151,8 @@ def manuscript_table_ii(models):
                       labels={term: row for row, term in ROW_TERM.items()})
     results = Path(__file__).resolve().parent / "results"
     results.mkdir(exist_ok=True)
-    (results / "table2.tex").write_text(
-        table.to_latex(caption="Lee (2008), Table II: effect of winning an election on "
-                               "subsequent party electoral success",
-                       label="tab:lee2") + "\n", encoding="utf-8")
+    save_table(table, results / "table2.tex", "Lee (2008), Table II: effect of winning an election on "
+                               "subsequent party electoral success", "tab:lee2")
 
 
 def label(procedure, h):
@@ -242,6 +240,13 @@ def write_results(published, estimates, notes):
     (results / "tables.md").write_text("\n".join([*top, *lines, *notes]) + "\n", encoding="utf-8")
     print(top[0].replace("**", ""))
     print(f"Saved to {results}")
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():

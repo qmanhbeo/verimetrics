@@ -9,7 +9,7 @@ working paper CWP05/10 (2010), whose Table 1 uses Lee's data.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** Lee's [Table II](results/table2.tex) built with
-  `vm.etable`, in LaTeX, with HC1 standard errors (see Notes).
+  `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`), with HC1 standard errors (see Notes).
 
 A party that barely wins a House seat gets about 8 points more of the vote next
 time than one that barely loses:
@@ -31,7 +31,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
