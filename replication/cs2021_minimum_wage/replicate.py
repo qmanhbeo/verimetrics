@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>=2.3.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the worked example of Callaway & Sant'Anna (2021) in their R package.
 
@@ -88,6 +88,13 @@ def check(value, printed):
     return "match" if rounded == target else "DIFFERENT"
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     out = vm.did_cs(df, outcome="lemp", entity="countyreal", time="year",
@@ -159,14 +166,10 @@ def manuscript_tables(out, dyn, grp, results):
     labels.update({f"e={e}": f"Event time {e}" for e in range(4)})
     labels.update({f"g={g}": f"Cohort {g}" for g in (2004, 2006, 2007)})
     att = vm.etable({"ATT(g,t)": out}, labels=labels, digits=4, stats=())
-    (results / "att_gt.tex").write_text(
-        att.to_latex(caption="Group-time average treatment effects on log teen employment",
-                     label="tab:cs_attgt") + "\n", encoding="utf-8")
+    save_table(att, results / "att_gt.tex", "Group-time average treatment effects on log teen employment", "tab:cs_attgt")
     agg = vm.etable({"Event study": dyn, "Group effects": grp}, labels=labels, digits=4,
                     stats=())
-    (results / "aggregations.tex").write_text(
-        agg.to_latex(caption="Aggregated effects of the minimum wage on log teen employment",
-                     label="tab:cs_agg") + "\n", encoding="utf-8")
+    save_table(agg, results / "aggregations.tex", "Aggregated effects of the minimum wage on log teen employment", "tab:cs_agg")
 
 
 if __name__ == "__main__":

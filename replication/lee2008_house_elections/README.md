@@ -9,7 +9,7 @@ working paper CWP05/10 (2010), whose Table 1 uses Lee's data.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** Lee's [Table II](results/table2.tex) built with
-  `vm.etable`, in LaTeX, with HC1 standard errors (see Notes).
+  `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`), with HC1 standard errors (see Notes).
 
 A party that barely wins a House seat gets about 8 points more of the vote next
 time than one that barely loses:
@@ -31,12 +31,12 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]>=2.3.0" pyreadr
 python replicate.py
 ```
 
 It needs the `rdd()` fixes made alongside this replication (the
-Imbens-Kalyanaraman bandwidth), so a verimetrics release after 2.2.0. It
+Imbens-Kalyanaraman bandwidth), so verimetrics 2.3.0 or later. It
 downloads 100 KB and takes a few seconds.
 
 ## How close is it?

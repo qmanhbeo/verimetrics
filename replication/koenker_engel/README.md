@@ -8,7 +8,7 @@ households: annual income and food expenditure, in Belgian francs.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [Table 1](results/table1.tex) built with
-  `vm.etable`, in LaTeX, with standard errors where the vignette prints
+  `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`), with standard errors where the vignette prints
   rank-inversion intervals
 
 ```python
@@ -27,11 +27,12 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]>=2.3.0" pyreadr
 python replicate.py
 ```
 
-It works with verimetrics 2.2.0. It downloads 4 KB and takes a few seconds.
+It needs the Word writer added to `vm.etable` alongside this replication, so
+verimetrics 2.3.0 or later. It downloads 4 KB and takes a few seconds.
 
 ## How close is it?
 

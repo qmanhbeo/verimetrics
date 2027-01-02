@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>=2.3.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the Engel-curve quantile regressions in Koenker's quantreg vignette.
 
@@ -73,6 +73,13 @@ def check(value, printed):
     return "match" if rounded == target else "DIFFERENT"
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     df["xx"] = df["income"] - df["income"].mean()
@@ -126,10 +133,8 @@ def manuscript_table(fits, results):
     confidence intervals, which verimetrics does not compute."""
     table = vm.etable(fits, digits=3, stats=("nobs",),
                       labels={"Intercept": "(Intercept)", "xx": "Income (centred)"})
-    (results / "table1.tex").write_text(
-        table.to_latex(caption="Table 1, Engel's law: quantile regressions of food "
-                               "expenditure on income", label="tab:engel1") + "\n",
-        encoding="utf-8")
+    save_table(table, results / "table1.tex", "Table 1, Engel's law: quantile regressions of food "
+                               "expenditure on income", "tab:engel1")
 
 
 if __name__ == "__main__":

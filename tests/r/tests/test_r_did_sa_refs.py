@@ -5,9 +5,7 @@ Fixture ``tests/r/fixtures/expected/did_sa_refs.json``
 ``fixest::sunab()``'s reference cohorts and ``aggregate(agg = "att")``, with
 lm() and factor fixed effects, IID covariance. The parity fixture
 (``tests/r/tests/test_r_did_sa.py``) codes never-treated units as NA, which
-fixest drops, and no relative period after 0 survives in it. Lives here rather
-than in ``tests/r/tests`` because the parity page counts the tests in each
-file it lists; move it when the page is regenerated.
+fixest drops, and no relative period after 0 survives in it.
 """
 
 from __future__ import annotations

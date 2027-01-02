@@ -34,7 +34,7 @@ Legend:
 | Propensity-score & coarsened-exact matching + balance + Rosenbaum bounds | — | — | — | ✅ |
 | Synthetic control + ADH permutation inference | — | — | — | ✅ |
 | Time series: ARIMA / VAR / VECM / GARCH / unit-root & cointegration | ✅ | — | — | ✅ |
-| **Numerical parity vs Stata / R (550+ tests, CI-enforced)** | — | — | — | ✅ |
+| **Numerical parity vs Stata / R (430+ reference tests, CI-enforced; see [parity page](parity.md))** | — | — | — | ✅ |
 | Reproducible exports (JSON / CSV / LaTeX / HTML) | ⚠️ | ⚠️ | — | ✅ |
 
 ## Why verimetrics?

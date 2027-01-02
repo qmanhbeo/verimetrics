@@ -4,9 +4,8 @@ Fixture ``tests/r/fixtures/expected/ordered_vcov.json``
 (``tests/r/generate-fixtures/ordered_vcov.R``): ``ordinal::clm`` fitted to
 tight convergence. The R parity tests for the ordered models
 (``tests/r/tests/test_r_ordered.py``) check coefficients, cutpoints and slope
-standard errors only. This file lives here rather than in ``tests/r/tests``
-because the parity page counts the tests in each file it lists; move it when
-the page is regenerated.
+standard errors only. This file adds the cutpoint rows
+and columns of the covariance.
 """
 
 from __future__ import annotations

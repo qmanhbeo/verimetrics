@@ -128,16 +128,18 @@ ROWS: list[Row] = [
         note="R coefficients only, at 1e-3: `nnet` stops its optimiser earlier."),
     Row("Limited dependent variables", "`ologit`, `oprobit`",
         "`ologit`, `oprobit`", [STATA + "test_stata_ordered.py"],
-        "`MASS::polr`", [R + "test_r_ordered.py"]),
+        "`MASS::polr`, `ordinal::clm`", [R + "test_r_ordered.py", R + "test_r_ordered_vcov.py"],
+        note="The full covariance, cutpoints included, is checked against "
+             "`ordinal::clm` for `vcov=\"iid\"`."),
     Row("Limited dependent variables", "`tobit`",
         "`tobit`", [STATA + "test_stata_tobit.py"],
-        "`AER::tobit`", [R + "test_r_tobit.py"]),
+        "`AER::tobit`", [R + "test_r_tobit.py", R + "test_r_tobit_flat.py"]),
     Row("Limited dependent variables", "`poisson` (PPML with fixed effects)",
         "`ppmlhdfe` 2.3.3", [STATA + "test_stata_poisson.py"],
         "`fixest::fepois`", [R + "test_r_poisson.py"]),
     Row("Limited dependent variables", "`nbreg`",
         "`nbreg`", [STATA + "test_stata_nbreg.py"],
-        "`MASS::glm.nb`, `fixest::fenegbin`", [R + "test_r_nbreg.py"]),
+        "`MASS::glm.nb`, `fixest::fenegbin`", [R + "test_r_nbreg.py", R + "test_r_nbreg_pooled.py"]),
     # Causal inference
     Row("Causal inference", "`did`, `event_study`",
         "`regress` with interactions", [STATA + "test_stata_did.py", STATA + "test_stata_event_study.py"],
@@ -147,13 +149,24 @@ ROWS: list[Row] = [
              "small-sample formula; the Stata test checks it at 1e-6."),
     Row("Causal inference", "`did_cs` (Callaway-Sant'Anna)",
         "`csdid`", [STATA + "test_stata_did_cs.py"],
-        "`did::att_gt`, `did::aggte`", [R + "test_r_did_cs.py", R + "test_r_did_cs_aggte.py"]),
+        "`did::att_gt`, `did::aggte`", [R + "test_r_did_cs.py", R + "test_r_did_cs_aggte.py", R + "test_r_did_cs_multi.py"],
+        note="With several treated cohorts the R side is a base-R transcription of "
+             "`did`'s `reg` estimator and `aggte` (`did` itself could not be "
+             "installed where the fixture was made); it reproduces every point "
+             "estimate in the package's README."),
     Row("Causal inference", "`did_sa` (Sun-Abraham)",
-        r="`fixest::sunab` 0.14.2", r_files=[R + "test_r_did_sa.py"]),
+        r="`fixest::sunab` 0.14.2", r_files=[R + "test_r_did_sa.py", R + "test_r_did_sa_refs.py"],
+        note="Reference cohorts and the overall effect are also checked against a "
+             "base-R transcription of `sunab` and `aggregate(agg = \"att\")`. "
+             "R-squared is checked against `lm()`."),
     Row("Causal inference", "`did_gardner` (two-stage DiD)",
         r="`did2s` 1.2.1", r_files=[R + "test_r_did_gardner.py"]),
     Row("Causal inference", "`rdd`",
-        "`rdrobust`", [STATA + "test_stata_rdd.py"]),
+        "`rdrobust`", [STATA + "test_stata_rdd.py"],
+        "base-R transcription of `rdrobust`; IK bandwidth", [R + "test_r_rdd.py"],
+        note="The R side covers the built-in estimator used when `rdrobust` is not "
+             "installed: the conventional estimate and standard error at a given "
+             "bandwidth, and `bandwidth_select=\"ik\"`."),
     Row("Causal inference", "`density_test`",
         "`rddensity`", [STATA + "test_stata_rdd_density.py"]),
     Row("Causal inference", "`psm` (effect on everyone and on the treated)",
@@ -209,7 +222,7 @@ ROWS: list[Row] = [
 NOT_CHECKED = [
     "`ols` against R `lm` / `fixest` and `logit` / `probit` against R `glm`: "
     "only the Stata side is checked.",
-    "`abond`, `rdd` and `density_test` against R: only the Stata side is checked.",
+    "`abond` and `density_test` against R: only the Stata side is checked.",
     "`did_cs(vcov=\"HAC\")`: a project convention with no Stata or R counterpart; "
     "it warns when used.",
     "`quantile_reg` analytic standard errors are checked for `vcov=\"iid\"` only, "

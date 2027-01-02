@@ -3,9 +3,7 @@
 Fixture ``tests/r/fixtures/expected/tobit_flat.json``
 (``tests/r/generate-fixtures/tobit_flat.R``): ``AER::tobit`` converged to
 ``rel.tolerance = 1e-14``, on simulated data shaped like Fair's affairs data
-(regressors in the tens, about 80% of outcomes censored at 0). Lives here
-rather than in ``tests/r/tests`` because the parity page counts the tests in
-each file it lists; move it when the page is regenerated.
+(regressors in the tens, about 80% of outcomes censored at 0).
 """
 
 from __future__ import annotations

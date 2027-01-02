@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "python-docx"]
+# dependencies = ["verimetrics>=2.3.0,<3", "python-docx"]
 # ///
 """Replicate Table 3 of Autor, Dorn & Hanson (2013) with verimetrics.
 

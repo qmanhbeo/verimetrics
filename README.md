@@ -37,6 +37,7 @@ Pesaran-Shin-Smith bounds test, unit-root & cointegration).
 pip install verimetrics                      # core estimators
 pip install verimetrics[plot]                # + matplotlib for .plot()
 pip install verimetrics[nls]                 # + sympy for nls()
+pip install verimetrics[docx]                # + python-docx for etable(...).to_docx()
 pip install verimetrics[dev,lint]            # + development & linting tools
 ```
 Requires Python ≥ 3.10.
@@ -75,6 +76,7 @@ To compare models side by side, as in a paper, pass them to `vm.etable`:
 m2 = vm.ols("income ~ education", data=df, vcov="HC1")
 print(vm.etable([m2, r], drop=["Intercept"]))
 print(vm.etable([m2, r]).to_latex())   # booktabs table for LaTeX
+vm.etable([m2, r]).to_docx("table.docx")  # Word table (needs verimetrics[docx])
 ```
 
 For more worked examples, see the [Applied Micro Tour](https://github.com/qmanhbeo/verimetrics/blob/main/docs/tutorials/applied_micro_tour.md)
