@@ -50,6 +50,7 @@ lint = ["mypy>=1.8", "ruff==0.15.21"]
 plot = ["matplotlib>=3.8"]
 rd = ["rdrobust>=2.0", "rddensity>=2.0"]
 nls = ["sympy>=1.12"]
+docx = ["python-docx>=1.1"]
 
 [project.urls]
 Homepage = "https://github.com/qmanhbeo/verimetrics"
