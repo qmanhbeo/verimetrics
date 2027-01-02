@@ -5,7 +5,7 @@
 - **Code:** [replicate.py](replicate.py)
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
-- **Table for a paper:** Table 2 built with `vm.etable`, in LaTeX:
+- **Table for a paper:** Table 2 built with `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`):
   [within columns](results/table2_within.tex) and
   [GMM columns](results/table2_gmm.tex). These hold the coefficients only;
   `etable` has no rows for the long-run effects and tests.
@@ -30,7 +30,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install "verimetrics>=2.2.0"
+pip install "verimetrics[docx]>2.2.0"
 python replicate.py
 ```
 

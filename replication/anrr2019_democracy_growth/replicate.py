@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>=2.2.0,<3", "scipy"]
+# dependencies = ["verimetrics>2.2.0,<3", "scipy", "python-docx"]
 # ///
 """Replicate Table 2 of Acemoglu, Naidu, Restrepo & Robinson (2019) with verimetrics.
 
@@ -220,9 +220,14 @@ def manuscript_tables(within_fits, gmm_fits):
         table = vm.etable(fits, names=[f"({c})" for c in (range(1, 5) if name == "within"
                                                            else range(5, 9))],
                           keep=keep, labels=labels, digits=3, stats=("nobs", "vcov"))
-        (results / f"table2_{name}.tex").write_text(
-            table.to_latex(caption=f"Table 2, effect of democracy on GDP per capita: {title}",
-                           label=f"tab:anrr2_{name}") + "\n", encoding="utf-8")
+        save_table(table, results / f"table2_{name}.tex", f"Table 2, effect of democracy on GDP per capita: {title}", f"tab:anrr2_{name}")
+
+
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
 
 
 def main():
