@@ -4,7 +4,7 @@ verimetrics is checked against the output of Stata and R on every push,
 in CI on Python 3.10 and 3.13 and on the oldest supported dependency
 versions.
 
-**388 reference tests run in CI:** 150 against Stata and 238 against R.
+**431 reference tests run in CI:** 150 against Stata and 281 against R.
 Most quantities are compared at an absolute or relative tolerance of
 1e-6 or tighter. Where a comparison is looser, the notes say which
 quantity and why.
@@ -59,20 +59,20 @@ their `.do` files are run in Stata, so they are not counted above.
 | --- | --- | --- | --- | --- | --- | --- |
 | `logit`, `probit` | `logit`, `probit` | Stata run | none | 2 / - | 1e-6 |  |
 | `mlogit` | `mlogit` | Stata run | `nnet::multinom` | 3 / 1 | 1e-8 to 1e-3 | R coefficients only, at 1e-3: `nnet` stops its optimiser earlier. |
-| `ologit`, `oprobit` | `ologit`, `oprobit` | Stata run | `MASS::polr` | 3 / 6 | 1e-6 |  |
-| `tobit` | `tobit` | Stata run | `AER::tobit` | 4 / 2 | 1e-6 |  |
+| `ologit`, `oprobit` | `ologit`, `oprobit` | Stata run | `MASS::polr`, `ordinal::clm` | 3 / 10 | 1e-8 to 1e-6 | The full covariance, cutpoints included, is checked against `ordinal::clm` for `vcov="iid"`. |
+| `tobit` | `tobit` | Stata run | `AER::tobit` | 4 / 6 | 1e-8 to 1e-6 |  |
 | `poisson` (PPML with fixed effects) | `ppmlhdfe` 2.3.3 | Stata run | `fixest::fepois` | 2 / 3 | 1e-6 |  |
-| `nbreg` | `nbreg` | Stata run | `MASS::glm.nb`, `fixest::fenegbin` | 3 / 2 | 1e-6 |  |
+| `nbreg` | `nbreg` | Stata run | `MASS::glm.nb`, `fixest::fenegbin` | 3 / 5 | 1e-6 |  |
 
 ## Causal inference
 
 | Estimator | Stata | Stata check | R | Tests (Stata / R) | Tolerance | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `did`, `event_study` | `regress` with interactions | Stata run | `fixest::feols` | 4 / 4 | 1e-6 to 2e-2 | Stata event-study p-values far in the tails are compared at 1e-4. The R DiD standard error is compared at 2e-2 because fixest uses another small-sample formula; the Stata test checks it at 1e-6. |
-| `did_cs` (Callaway-Sant'Anna) | `csdid` | Stata run | `did::att_gt`, `did::aggte` | 2 / 9 | 1e-6 |  |
-| `did_sa` (Sun-Abraham) | none | - | `fixest::sunab` 0.14.2 | - / 6 | 1e-6 |  |
+| `did_cs` (Callaway-Sant'Anna) | `csdid` | Stata run | `did::att_gt`, `did::aggte` | 2 / 29 | 1e-10 to 1e-6 | With several treated cohorts the R side is a base-R transcription of `did`'s `reg` estimator and `aggte` (`did` itself could not be installed where the fixture was made); it reproduces every point estimate in the package's README. |
+| `did_sa` (Sun-Abraham) | none | - | `fixest::sunab` 0.14.2 | - / 9 | 1e-8 to 1e-6 | Reference cohorts and the overall effect are also checked against a base-R transcription of `sunab` and `aggregate(agg = "att")`. R-squared is checked against `lm()`. |
 | `did_gardner` (two-stage DiD) | none | - | `did2s` 1.2.1 | - / 2 | 1e-6 |  |
-| `rdd` | `rdrobust` | Stata run | none | 2 / - | 5e-8 to 1e-7 |  |
+| `rdd` | `rdrobust` | Stata run | base-R transcription of `rdrobust`; IK bandwidth | 2 / 9 | 5e-8 to 1e-6 | The R side covers the built-in estimator used when `rdrobust` is not installed: the conventional estimate and standard error at a given bandwidth, and `bandwidth_select="ik"`. |
 | `density_test` | `rddensity` | Stata run | none | 2 / - | 1e-8 to 1e-6 |  |
 | `psm` (effect on everyone and on the treated) | `teffects psmatch` | Stata run | `Matching::Match` | 12 / 8 | 1e-9 to 1e-6 | Includes nine published Stata results with tied scores, to every printed digit. |
 | `cem` | `cem` (SSC) | Stata run | none | 5 / - | 1e-12 |  |
@@ -96,7 +96,7 @@ their `.do` files are run in Stata, so they are not counted above.
 ## Not checked yet
 
 - `ols` against R `lm` / `fixest` and `logit` / `probit` against R `glm`: only the Stata side is checked.
-- `abond`, `rdd` and `density_test` against R: only the Stata side is checked.
+- `abond` and `density_test` against R: only the Stata side is checked.
 - `did_cs(vcov="HAC")`: a project convention with no Stata or R counterpart; it warns when used.
 - `quantile_reg` analytic standard errors are checked for `vcov="iid"` only, the one type it offers; `PanelContext.re` keeps classical standard errors by default until a robust default is checked against Stata.
 

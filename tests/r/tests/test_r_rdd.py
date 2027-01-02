@@ -1,10 +1,7 @@
 """R parity for rdd()'s built-in local linear estimator and IK bandwidth.
 
-These read R fixtures (``tests/r/fixtures``) like the files in
-``tests/r/tests/``, but live here because the parity page
-(``.github/scripts/build_parity_page.py``) must list every file under
-``tests/r/tests/`` and does not yet have an R row for ``rdd``.  Move them there
-when that row is added.
+These read R fixtures (``tests/r/fixtures``); the parity page lists them in
+the R column of the ``rdd`` row.
 
 Built-in path: runs when ``rdrobust`` is not installed (as on CI) or when
 ``bandwidth_select="ik"``.
