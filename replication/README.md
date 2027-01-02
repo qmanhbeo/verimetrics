@@ -22,6 +22,12 @@ running anything.
 | [Henningsen](henningsen_censreg_affairs/), *Estimating Censored Regression Models in R* | Two models of extramarital affairs (Fair 1978) | Tobit | [32 numbers checked: all match](henningsen_censreg_affairs/results/tables.md) |
 | [Christensen (2019)](christensen2019_wine/), *Cumulative Link Models for Ordinal Regression* | Wine ratings: main model and tests | Ordered logit | [24 numbers checked: all match](christensen2019_wine/results/tables.md) |
 | [Koenker](koenker_engel/), *Quantile Regression in R: A Vignette* | Engel's food expenditure data, Table 1 | Quantile regression | [12 numbers checked: all match](koenker_engel/results/tables.md) |
+| [Acemoglu, Johnson, Robinson & Yared (2008)](ajry2008_income_democracy/), *Income and Democracy* | Tables 2 to 7 | Fixed effects, 2SLS, Arellano-Bond GMM | [372 numbers checked: 371 match, 1 is a copying slip in the paper](ajry2008_income_democracy/results/tables.md) |
+| [Cheng & Hoekstra (2013)](ch2013_castle_doctrine/), *Does Strengthening Self-Defense Law Deter Crime or Escalate Violence?* | Tables 3 to 6 | Difference-in-differences, negative binomial | [250 numbers checked: all match](ch2013_castle_doctrine/results/tables.md) |
+| [Mankiw, Romer & Weil (1992)](mrw1992_growth/), *A Contribution to the Empirics of Economic Growth* | Tables I to VI, from the rounded data of the appendix | OLS, delta method | [273 numbers checked: 171 match, 85 more within 3%](mrw1992_growth/results/tables.md) |
+| [Miguel, Satyanath & Sergenti (2004)](mss2004_civil_conflict/), *Economic Shocks and Civil Conflict* | Tables 2 to 5 | 2SLS, probit | [217 numbers checked: 215 match, 2 differ in the last digit](mss2004_civil_conflict/results/tables.md) |
+| [Nunn (2008)](nunn2008_slave_trades/), *The Long-Term Effects of Africa's Slave Trades* | Tables III, IV and A.2 | 2SLS, OLS | [188 numbers checked: 181 match, 3 differ, 4 in the last digit](nunn2008_slave_trades/results/tables.md) |
+| [Nunn & Wantchekon (2011)](nw2011_mistrust/), *The Slave Trade and the Origins of Mistrust in Africa* | Tables 1, 2, 3, 5 and 6 | OLS and 2SLS with two-way clusters | [182 numbers checked: 179 match, 3 differ but equal the authors' logs](nw2011_mistrust/results/tables.md) |
 
 ## Bugs these replications found
 

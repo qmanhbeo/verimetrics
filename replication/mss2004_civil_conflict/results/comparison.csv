@@ -1,0 +1,218 @@
+table,row,column,statistic,published,verimetrics,status
+Table 2: rainfall and economic growth,"Rainfall growth, t",1,coefficient,0.055,0.055430,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",1,standard error,0.016,0.016301,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",2,coefficient,0.053,0.053046,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",2,standard error,0.017,0.016820,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",3,coefficient,0.049,0.048582,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",3,standard error,0.017,0.017017,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",4,coefficient,0.049,0.048944,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",4,standard error,0.018,0.018372,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",5,coefficient,0.053,0.053124,match
+Table 2: rainfall and economic growth,"Rainfall growth, t",5,standard error,0.018,0.017961,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",1,coefficient,0.034,0.034058,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",1,standard error,0.013,0.013213,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",2,coefficient,0.032,0.032021,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",2,standard error,0.014,0.013505,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",3,coefficient,0.028,0.028004,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",3,standard error,0.014,0.014191,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",4,coefficient,0.028,0.028235,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",4,standard error,0.014,0.014196,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",5,coefficient,0.037,0.036616,match
+Table 2: rainfall and economic growth,"Rainfall growth, t-1",5,standard error,0.015,0.015151,match
+Table 2: rainfall and economic growth,"Rainfall growth, t+1",4,coefficient,0.001,0.000617,match
+Table 2: rainfall and economic growth,"Rainfall growth, t+1",4,standard error,0.019,0.019055,match
+Table 2: rainfall and economic growth,"Terms of trade growth, t",5,coefficient,-0.002,-0.002280,match
+Table 2: rainfall and economic growth,"Terms of trade growth, t",5,standard error,0.023,0.022962,match
+Table 2: rainfall and economic growth,"Log GDP per capita, 1979",2,coefficient,-0.011,-0.010868,match
+Table 2: rainfall and economic growth,"Log GDP per capita, 1979",2,standard error,0.007,0.006911,match
+Table 2: rainfall and economic growth,"Democracy, t-1",2,coefficient,0.0000,0.000028,match
+Table 2: rainfall and economic growth,"Democracy, t-1",2,standard error,0.0007,0.000688,match
+Table 2: rainfall and economic growth,Ethnolinguistic fractionalization,2,coefficient,0.006,0.005714,match
+Table 2: rainfall and economic growth,Ethnolinguistic fractionalization,2,standard error,0.044,0.043927,match
+Table 2: rainfall and economic growth,Religious fractionalization,2,coefficient,0.045,0.045388,match
+Table 2: rainfall and economic growth,Religious fractionalization,2,standard error,0.044,0.044204,match
+Table 2: rainfall and economic growth,Oil exporter,2,coefficient,0.007,0.006690,match
+Table 2: rainfall and economic growth,Oil exporter,2,standard error,0.019,0.018887,match
+Table 2: rainfall and economic growth,Log mountainous,2,coefficient,0.001,0.000818,match
+Table 2: rainfall and economic growth,Log mountainous,2,standard error,0.005,0.005367,match
+Table 2: rainfall and economic growth,"Log population, t-1",2,coefficient,-0.009,-0.008693,match
+Table 2: rainfall and economic growth,"Log population, t-1",2,standard error,0.009,0.008673,match
+Table 2: rainfall and economic growth,R-squared,1,coefficient,0.02,0.023519,match
+Table 2: rainfall and economic growth,R-squared,2,coefficient,0.08,0.080561,match
+Table 2: rainfall and economic growth,R-squared,3,coefficient,0.13,0.132553,match
+Table 2: rainfall and economic growth,R-squared,4,coefficient,0.13,0.132555,match
+Table 2: rainfall and economic growth,R-squared,5,coefficient,0.16,0.161643,match
+Table 2: rainfall and economic growth,Root mean square error,1,coefficient,0.07,0.069956,match
+Table 2: rainfall and economic growth,Root mean square error,2,coefficient,0.07,0.070197,match
+Table 2: rainfall and economic growth,Root mean square error,3,coefficient,0.07,0.069870,match
+Table 2: rainfall and economic growth,Root mean square error,4,coefficient,0.07,0.069923,match
+Table 2: rainfall and economic growth,Root mean square error,5,coefficient,0.06,0.063389,match
+Table 2: rainfall and economic growth,Observations,1,coefficient,743,743.000000,match
+Table 2: rainfall and economic growth,Observations,2,coefficient,743,743.000000,match
+Table 2: rainfall and economic growth,Observations,3,coefficient,743,743.000000,match
+Table 2: rainfall and economic growth,Observations,4,coefficient,743,743.000000,match
+Table 2: rainfall and economic growth,Observations,5,coefficient,661,661.000000,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t",1,coefficient,-0.024,-0.023770,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t",1,standard error,0.043,0.043224,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t",2,coefficient,-0.062,-0.062476,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t",2,standard error,0.030,0.029919,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t-1",1,coefficient,-0.122,-0.121936,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t-1",1,standard error,0.052,0.051833,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t-1",2,coefficient,-0.069,-0.068689,match
+Table 3: rainfall and civil conflict,"Rainfall growth, t-1",2,standard error,0.032,0.031595,match
+Table 3: rainfall and civil conflict,R-squared,1,coefficient,0.71,0.708303,match
+Table 3: rainfall and civil conflict,R-squared,2,coefficient,0.70,0.699096,match
+Table 3: rainfall and civil conflict,Root mean square error,1,coefficient,0.25,0.253954,match
+Table 3: rainfall and civil conflict,Root mean square error,2,coefficient,0.22,0.217187,match
+Table 3: rainfall and civil conflict,Observations,1,coefficient,743,743.000000,match
+Table 3: rainfall and civil conflict,Observations,2,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,"Growth, t",1,coefficient,-0.37,-0.374730,match
+Table 4: economic growth and civil conflict,"Growth, t",1,standard error,0.26,0.263428,match
+Table 4: economic growth and civil conflict,"Growth, t",2,coefficient,-0.33,-0.332716,match
+Table 4: economic growth and civil conflict,"Growth, t",2,standard error,0.26,0.263400,match
+Table 4: economic growth and civil conflict,"Growth, t",3,coefficient,-0.21,-0.208496,match
+Table 4: economic growth and civil conflict,"Growth, t",3,standard error,0.20,0.198170,match
+Table 4: economic growth and civil conflict,"Growth, t",4,coefficient,-0.21,-0.210909,match
+Table 4: economic growth and civil conflict,"Growth, t",4,standard error,0.16,0.160712,match
+Table 4: economic growth and civil conflict,"Growth, t",5,coefficient,-0.41,-0.412391,match
+Table 4: economic growth and civil conflict,"Growth, t",5,standard error,1.48,1.478615,match
+Table 4: economic growth and civil conflict,"Growth, t",6,coefficient,-1.13,-1.131763,match
+Table 4: economic growth and civil conflict,"Growth, t",6,standard error,1.40,1.402988,match
+Table 4: economic growth and civil conflict,"Growth, t",7,coefficient,-1.48,-1.479970,match
+Table 4: economic growth and civil conflict,"Growth, t",7,standard error,0.82,0.824319,match
+Table 4: economic growth and civil conflict,"Growth, t-1",1,coefficient,-0.14,-0.136232,match
+Table 4: economic growth and civil conflict,"Growth, t-1",1,standard error,0.23,0.234593,match
+Table 4: economic growth and civil conflict,"Growth, t-1",2,coefficient,-0.08,-0.084997,match
+Table 4: economic growth and civil conflict,"Growth, t-1",2,standard error,0.24,0.240857,match
+Table 4: economic growth and civil conflict,"Growth, t-1",3,coefficient,0.01,0.009317,match
+Table 4: economic growth and civil conflict,"Growth, t-1",3,standard error,0.20,0.196081,match
+Table 4: economic growth and civil conflict,"Growth, t-1",4,coefficient,0.07,0.066801,match
+Table 4: economic growth and civil conflict,"Growth, t-1",4,standard error,0.16,0.163697,match
+Table 4: economic growth and civil conflict,"Growth, t-1",5,coefficient,-2.25,-2.248935,match
+Table 4: economic growth and civil conflict,"Growth, t-1",5,standard error,1.07,1.073519,match
+Table 4: economic growth and civil conflict,"Growth, t-1",6,coefficient,-2.55,-2.546473,match
+Table 4: economic growth and civil conflict,"Growth, t-1",6,standard error,1.10,1.102485,match
+Table 4: economic growth and civil conflict,"Growth, t-1",7,coefficient,-0.77,-0.768785,match
+Table 4: economic growth and civil conflict,"Growth, t-1",7,standard error,0.70,0.698823,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",1,coefficient,-0.067,-0.067157,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",1,standard error,0.061,0.061144,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",2,coefficient,-0.041,-0.040662,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",2,standard error,0.050,0.049894,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",3,coefficient,0.085,0.085179,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",3,standard error,0.084,0.083917,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",5,coefficient,0.053,0.052905,match
+Table 4: economic growth and civil conflict,"Log GDP per capita, 1979",5,standard error,0.098,0.097865,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",1,coefficient,0.001,0.000735,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",1,standard error,0.005,0.005231,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",2,coefficient,0.001,0.000642,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",2,standard error,0.005,0.004515,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",3,coefficient,0.003,0.003177,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",3,standard error,0.006,0.005998,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",5,coefficient,0.004,0.004277,match
+Table 4: economic growth and civil conflict,"Democracy, t-1",5,standard error,0.006,0.006048,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,1,coefficient,0.24,0.235785,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,1,standard error,0.26,0.259442,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,2,coefficient,0.23,0.230431,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,2,standard error,0.27,0.271367,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,3,coefficient,0.51,0.514276,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,3,standard error,0.40,0.401762,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,5,coefficient,0.51,0.509590,match
+Table 4: economic growth and civil conflict,Ethnolinguistic fractionalization,5,standard error,0.39,0.393903,match
+Table 4: economic growth and civil conflict,Religious fractionalization,1,coefficient,-0.29,-0.289827,match
+Table 4: economic growth and civil conflict,Religious fractionalization,1,standard error,0.26,0.257867,match
+Table 4: economic growth and civil conflict,Religious fractionalization,2,coefficient,-0.24,-0.237764,match
+Table 4: economic growth and civil conflict,Religious fractionalization,2,standard error,0.24,0.241595,match
+Table 4: economic growth and civil conflict,Religious fractionalization,3,coefficient,0.10,0.098522,match
+Table 4: economic growth and civil conflict,Religious fractionalization,3,standard error,0.42,0.415363,match
+Table 4: economic growth and civil conflict,Religious fractionalization,5,coefficient,0.22,0.222140,match
+Table 4: economic growth and civil conflict,Religious fractionalization,5,standard error,0.44,0.444071,match
+Table 4: economic growth and civil conflict,Oil exporter,1,coefficient,0.02,0.016453,match
+Table 4: economic growth and civil conflict,Oil exporter,1,standard error,0.21,0.212689,match
+Table 4: economic growth and civil conflict,Oil exporter,2,coefficient,0.05,0.045297,match
+Table 4: economic growth and civil conflict,Oil exporter,2,standard error,0.21,0.211526,match
+Table 4: economic growth and civil conflict,Oil exporter,3,coefficient,-0.16,-0.158226,match
+Table 4: economic growth and civil conflict,Oil exporter,3,standard error,0.20,0.204441,match
+Table 4: economic growth and civil conflict,Oil exporter,5,coefficient,-0.10,-0.103919,match
+Table 4: economic growth and civil conflict,Oil exporter,5,standard error,0.22,0.218472,match
+Table 4: economic growth and civil conflict,Log mountainous,1,coefficient,0.077,0.077248,match
+Table 4: economic growth and civil conflict,Log mountainous,1,standard error,0.041,0.041245,match
+Table 4: economic growth and civil conflict,Log mountainous,2,coefficient,0.076,0.075811,match
+Table 4: economic growth and civil conflict,Log mountainous,2,standard error,0.039,0.039371,match
+Table 4: economic growth and civil conflict,Log mountainous,3,coefficient,0.057,0.056711,match
+Table 4: economic growth and civil conflict,Log mountainous,3,standard error,0.060,0.059517,match
+Table 4: economic growth and civil conflict,Log mountainous,5,coefficient,0.060,0.060233,match
+Table 4: economic growth and civil conflict,Log mountainous,5,standard error,0.058,0.058341,match
+Table 4: economic growth and civil conflict,"Log population, t-1",1,coefficient,0.080,0.079646,match
+Table 4: economic growth and civil conflict,"Log population, t-1",1,standard error,0.051,0.051198,match
+Table 4: economic growth and civil conflict,"Log population, t-1",2,coefficient,0.068,0.068052,match
+Table 4: economic growth and civil conflict,"Log population, t-1",2,standard error,0.051,0.051102,match
+Table 4: economic growth and civil conflict,"Log population, t-1",3,coefficient,0.182,0.181858,match
+Table 4: economic growth and civil conflict,"Log population, t-1",3,standard error,0.086,0.086254,match
+Table 4: economic growth and civil conflict,"Log population, t-1",5,coefficient,0.159,0.159264,match
+Table 4: economic growth and civil conflict,"Log population, t-1",5,standard error,0.093,0.092656,match
+Table 4: economic growth and civil conflict,R-squared,2,coefficient,0.13,0.125608,match
+Table 4: economic growth and civil conflict,R-squared,3,coefficient,0.53,0.529894,match
+Table 4: economic growth and civil conflict,R-squared,4,coefficient,0.71,0.706720,match
+Table 4: economic growth and civil conflict,Root mean square error,2,coefficient,0.42,0.417186,match
+Table 4: economic growth and civil conflict,Root mean square error,3,coefficient,0.31,0.314613,match
+Table 4: economic growth and civil conflict,Root mean square error,4,coefficient,0.25,0.254642,match
+Table 4: economic growth and civil conflict,Root mean square error,5,coefficient,0.36,0.355074,match
+Table 4: economic growth and civil conflict,Root mean square error,6,coefficient,0.32,0.320719,match
+Table 4: economic growth and civil conflict,Root mean square error,7,coefficient,0.24,0.243103,match
+Table 4: economic growth and civil conflict,Observations,1,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,2,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,3,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,4,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,5,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,6,coefficient,743,743.000000,match
+Table 4: economic growth and civil conflict,Observations,7,coefficient,743,743.000000,match
+"Table 5: interactions, 2SLS","Growth, t",1,coefficient,-1.20,-1.199227,match
+"Table 5: interactions, 2SLS","Growth, t",1,standard error,1.43,1.434979,match
+"Table 5: interactions, 2SLS","Growth, t",2,coefficient,0.92,0.918338,match
+"Table 5: interactions, 2SLS","Growth, t",2,standard error,2.62,2.626042,DIFFERENT
+"Table 5: interactions, 2SLS","Growth, t",3,coefficient,-9.9,-9.914622,match
+"Table 5: interactions, 2SLS","Growth, t",3,standard error,22.9,22.899758,match
+"Table 5: interactions, 2SLS","Growth, t",4,coefficient,-0.99,-0.990437,match
+"Table 5: interactions, 2SLS","Growth, t",4,standard error,1.26,1.262958,match
+"Table 5: interactions, 2SLS","Growth, t",5,coefficient,-1.85,-1.850116,match
+"Table 5: interactions, 2SLS","Growth, t",5,standard error,1.81,1.810927,match
+"Table 5: interactions, 2SLS","Growth, t-1",1,coefficient,-2.86,-2.856561,match
+"Table 5: interactions, 2SLS","Growth, t-1",1,standard error,1.46,1.455449,match
+"Table 5: interactions, 2SLS","Growth, t-1",2,coefficient,-3.01,-3.010019,match
+"Table 5: interactions, 2SLS","Growth, t-1",2,standard error,1.70,1.691529,DIFFERENT
+"Table 5: interactions, 2SLS","Growth, t-1",3,coefficient,-6.4,-6.413525,match
+"Table 5: interactions, 2SLS","Growth, t-1",3,standard error,6.1,6.085873,match
+"Table 5: interactions, 2SLS","Growth, t-1",4,coefficient,-2.37,-2.371348,match
+"Table 5: interactions, 2SLS","Growth, t-1",4,standard error,1.04,1.042484,match
+"Table 5: interactions, 2SLS","Growth, t-1",5,coefficient,-2.97,-2.966432,match
+"Table 5: interactions, 2SLS","Growth, t-1",5,standard error,1.39,1.386766,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",1,coefficient,0.01,0.008728,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",1,standard error,0.21,0.211320,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",2,coefficient,-1.98,-1.981688,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",2,standard error,2.70,2.697208,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",3,coefficient,12.1,12.079329,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",3,standard error,30.1,30.058526,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",4,coefficient,-2.8,-2.813114,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",4,standard error,6.9,6.875374,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",5,coefficient,0.39,0.394159,match
+"Table 5: interactions, 2SLS","Growth, t, interacted",5,standard error,0.83,0.825324,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",1,coefficient,-0.10,-0.099107,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",1,standard error,0.16,0.164834,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",2,coefficient,0.58,0.579035,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",2,standard error,1.09,1.087740,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",3,coefficient,5.1,5.113436,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",3,standard error,8.1,8.073955,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",4,coefficient,3.2,3.241844,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",4,standard error,3.1,3.083504,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",5,coefficient,0.23,0.225394,match
+"Table 5: interactions, 2SLS","Growth, t-1, interacted",5,standard error,0.62,0.621195,match
+"Table 5: interactions, 2SLS",Root mean square error,1,coefficient,0.33,0.325716,match
+"Table 5: interactions, 2SLS",Root mean square error,2,coefficient,0.34,0.339558,match
+"Table 5: interactions, 2SLS",Root mean square error,3,coefficient,0.41,0.410460,match
+"Table 5: interactions, 2SLS",Root mean square error,4,coefficient,0.32,0.318141,match
+"Table 5: interactions, 2SLS",Root mean square error,5,coefficient,0.32,0.321306,match
+"Table 5: interactions, 2SLS",Observations,1,coefficient,743,743.000000,match
+"Table 5: interactions, 2SLS",Observations,2,coefficient,743,743.000000,match
+"Table 5: interactions, 2SLS",Observations,3,coefficient,743,743.000000,match
+"Table 5: interactions, 2SLS",Observations,4,coefficient,743,743.000000,match
+"Table 5: interactions, 2SLS",Observations,5,coefficient,743,743.000000,match

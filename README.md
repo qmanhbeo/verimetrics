@@ -107,6 +107,12 @@ number is compared with the printed one, and the results are in the repository.
 | [Henningsen, *Estimating Censored Regression Models in R*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/henningsen_censreg_affairs/README.md) | Tobit | 32 of 32 |
 | [Christensen (2019), *Cumulative Link Models for Ordinal Regression*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/christensen2019_wine/README.md) | Ordered logit | 24 of 24 |
 | [Koenker, *Quantile Regression in R: A Vignette*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/koenker_engel/README.md) | Quantile regression | 12 of 12 |
+| [Acemoglu, Johnson, Robinson & Yared (2008), *Income and Democracy*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/ajry2008_income_democracy/README.md) | Fixed effects, 2SLS, Arellano-Bond GMM | 371 of 372 |
+| [Cheng & Hoekstra (2013), *Does Strengthening Self-Defense Law Deter Crime or Escalate Violence?*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/ch2013_castle_doctrine/README.md) | Difference-in-differences, negative binomial | 250 of 250 |
+| [Mankiw, Romer & Weil (1992), *A Contribution to the Empirics of Economic Growth*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/mrw1992_growth/README.md) | OLS, delta method | 171 of 273 |
+| [Miguel, Satyanath & Sergenti (2004), *Economic Shocks and Civil Conflict*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/mss2004_civil_conflict/README.md) | 2SLS, probit | 215 of 217 |
+| [Nunn (2008), *The Long-Term Effects of Africa's Slave Trades*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/nunn2008_slave_trades/README.md) | 2SLS, OLS | 181 of 188 |
+| [Nunn & Wantchekon (2011), *The Slave Trade and the Origins of Mistrust in Africa*](https://github.com/qmanhbeo/verimetrics/blob/main/replication/nw2011_mistrust/README.md) | OLS and 2SLS with two-way clusters | 179 of 182 |
 
 [All replications](https://github.com/qmanhbeo/verimetrics/blob/main/replication/README.md), with what does not match and why.
 

@@ -2,7 +2,7 @@
 
 ## [2.3.0] - 2027-01-02
 
-Found by replicating ten more papers and package examples. 2.2.0 was not uploaded to
+Found by replicating sixteen more papers and package examples. 2.2.0 was not uploaded to
 PyPI; its changes, listed below, ship in 2.3.0.
 
 ### Fixed: wrong results
@@ -35,8 +35,17 @@ PyPI; its changes, listed below, ship in 2.3.0.
 - `density_test` counted missing running values as above the cutoff.
 - **`poisson(vcov="iid")`** returned robust standard errors. Weighted robust errors were
   too small.
-- **`nbreg`** could return a fit short of the maximum on a few thousand rows, and ignored
-  the weights in its standard errors.
+- **`nbreg(fixed_effects=)` reported standard errors 15 to 20% too small** in our
+  example. They now equal those of a model with dummies, and R `fixest`'s.
+- **`nbreg`**, other fixes: robust and clustered errors use the scores of the dispersion
+  parameter too, as Stata's; a list of clusters used only the first; `dispersion="mean"`
+  did not estimate the NB1 model it promised; weights were ignored in standard errors;
+  and the fit could stop short of the maximum.
+- **`ols` and `nls` with clusters**: two-way clustered errors of `ols`, and all clustered
+  errors of `nls`, had no small-sample correction, which made them 2.6% too small with 23
+  clusters. They now equal `fixest`'s and `reghdfe`'s, t distribution included.
+- **Two-step `gmm` with a group of one observation** and its dummy returned nonsense, such
+  as a coefficient of 184. It now also warns when there are fewer clusters than moments.
 - **`ologit` and `oprobit`**: `.vcov()` with `vcov="iid"` gave the cutpoints on another
   scale.
 - `tobit`, `ologit`, `oprobit` and `poisson` now converge fully; estimates could be off
@@ -59,6 +68,10 @@ PyPI; its changes, listed below, ship in 2.3.0.
   pseudo-inverses of the instruments. `gmm` also scanned the whole sample once per row.
   330,000 rows with 180 instruments now take half a minute.
 
+- **`nbreg` hung with many dummies.** A model with 60 now takes a tenth of a second.
+- `nbreg` and `poisson` accept every formula term: `C(year)`, `np.log(x)`, `a:b`.
+- `nls` accepts clusters named by strings.
+
 ### Changed
 
 - **`iv` and `gmm` leave out redundant instruments and collinear regressors** with a
@@ -80,6 +93,17 @@ PyPI; its changes, listed below, ship in 2.3.0.
 
 ### Added
 
+- **`cluster=` in `logit`, `probit`, `ologit` and `oprobit`**, and two-way clusters in `iv`.
+- `abond(instruments=)` for instruments from outside the model, as `xtabond2`'s
+  `ivstyle()`.
+- `margins(at="mean", dummy=True)` for `logit` and `probit`: Stata's `dprobit`.
+- `nbreg(dispersion="nb1")` and `"nb2"`, clearer names for `"const_stata"` and `"const"`,
+  which still work. NB1 takes its fixed effects as dummies in the formula, not in
+  `fixed_effects=`.
+- `etable` shows the number of observations of `abond` and `gmm` results.
+- **Six more papers**, 1,367 of 1,482 numbers: Acemoglu et al. (2008), Cheng and Hoekstra
+  (2013), Mankiw, Romer and Weil (1992), Miguel et al. (2004), Nunn (2008), and Nunn and
+  Wantchekon (2011).
 - `abond(exogenous={"C(year)": "level"})` to use an instrument in one equation only,
   and lists of ranges or `None` in `gmm_lags=`.
 - **A replication of Angrist and Krueger (1991)**, *Does Compulsory School Attendance
