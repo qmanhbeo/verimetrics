@@ -8,7 +8,7 @@ The data are Deb and Trivedi's (1997) NMES 1988 sample: 4,406 Americans aged
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [Table 2](results/table2.tex), its Poisson and
-  negative binomial columns, built with `vm.etable`, in LaTeX
+  negative binomial columns, built with `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`)
 
 ```python
 vm.nbreg("ofp ~ hosp + healthpoor + healthexcellent + numchron + gendermale"
@@ -27,7 +27,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
