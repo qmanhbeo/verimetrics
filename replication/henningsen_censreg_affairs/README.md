@@ -9,7 +9,7 @@ of whom report none, so the outcome is censored at zero.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [both tobit fits](results/tobit.tex) built with
-  `vm.etable`, in LaTeX. Sigma is not in it: `etable` shows the regressors
+  `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`). Sigma is not in it: `etable` shows the regressors
   that `tidy()` lists.
 
 ```python
@@ -29,7 +29,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
