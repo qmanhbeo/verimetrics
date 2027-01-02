@@ -31,7 +31,8 @@ pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
-It works with verimetrics 2.2.0. It downloads 4 KB and takes a few seconds.
+It needs the Word writer added to `vm.etable` alongside this replication, so a
+verimetrics release after 2.2.0. It downloads 4 KB and takes a few seconds.
 
 ## How close is it?
 
