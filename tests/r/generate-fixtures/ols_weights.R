@@ -1,10 +1,12 @@
 # ols_weights.R -- lm() with and without weights and an intercept: fit
 # statistics, and every covariance from sandwich.
 #   HC0, HC2, HC3 have no N/(N-K) factor; HC1 has it.
-#   two-way clustering: plain sandwich, no small-sample factor, as ols().
+#   two-way clustering: fixest's default, the factor (N-1)/(N-K) * G/(G-1) with the
+#   fewest clusters G, as Stata's reghdfe.  (Until 2.3 ols() had no factor here.)
 args <- commandArgs(trailingOnly = TRUE)
 library(sandwich)
 library(jsonlite)
+library(fixest)
 
 df <- na.omit(read.csv(args[1]))
 df$wt <- exp(df$v)
@@ -24,7 +26,7 @@ fit <- function(m) {
       hc0 = se(vcovHC(m, "HC0")), hc1 = se(vcovHC(m, "HC1")),
       hc2 = se(vcovHC(m, "HC2")), hc3 = se(vcovHC(m, "HC3")),
       cluster = se(vcovCL(m, df$id, type = "HC1")),
-      twoway = se(vcovCL(m, df[c("id", "cl")], type = "HC0", cadjust = FALSE)),
+      twoway = se(vcov(feols(formula(m), df, weights = if (is.null(m$weights)) rep(1, nrow(df)) else m$weights), cluster = ~ id + cl)),
       hac = se(NeweyWest(m, lag = 2, prewhite = FALSE, adjust = FALSE))
     )
   )

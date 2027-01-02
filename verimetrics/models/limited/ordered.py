@@ -27,6 +27,7 @@ from verimetrics._internal.collinear import check_collinear_arg, drop_collinear
 from verimetrics.core.meta import stamp_sample, stamp_omitted
 from verimetrics._internal import errors
 from verimetrics.core.results import OrderedResult
+from verimetrics.core.cov import group_sums
 from verimetrics.core.cov_type import validate_cov_type
 from verimetrics.errors import DataError, RowsDroppedWarning, SpecificationError
 from verimetrics._internal.formula import prepare_data
@@ -37,15 +38,18 @@ def _fit_ordered(
     data: pd.DataFrame,
     distr: str,
     cov_type: str,
+    cluster: str | None = None,
     collinear: str = "drop",
 ) -> OrderedResult:
     """Shared fitting routine for ``ologit`` / ``oprobit``."""
     check_collinear_arg(collinear, f"{distr}()")
-    call = _capture_call(formula=formula, cov_type=cov_type, model_type=distr)
+    call = _capture_call(
+        formula=formula, cov_type=cov_type, cluster=cluster, model_type=distr,
+    )
 
     cov_type = validate_cov_type(
         cov_type,
-        accepted={"nonrobust", "HC0", "HC1", "HC2", "HC3"},
+        accepted={"nonrobust", "HC0", "HC1", "HC2", "HC3", "cluster"},
         estimator=f"{distr}()",
     )
 
@@ -152,6 +156,13 @@ def _fit_ordered(
     bread = np.linalg.inv(-_nat_hessian(model, nat, p_exog))
     if cov_type == "nonrobust":
         cov = bread
+    elif cluster is not None:
+        if cluster not in data.columns:
+            raise errors.cluster_column_error(cluster, data.columns.tolist())
+        sums = group_sums(
+            _nat_scores(model, nat, p_exog), data.loc[XX.index, cluster].to_numpy())
+        G = len(sums)
+        cov = G / (G - 1) * bread @ (sums.T @ sums) @ bread
     else:
         cov = _sandwich_cov(model, nat, p_exog, bread, cov_type)
 
@@ -198,7 +209,7 @@ def _fit_ordered(
         nobs=n,
         df_resid=df_resid,
         df_model=df_model,
-        cov_type=cov_type,
+        cov_type=cov_type if cluster is None else f"cluster({cluster})",
         distr=distr,
         endog_name=endog_name,
         categories=cats,
@@ -337,6 +348,7 @@ def ologit(
     data: pd.DataFrame,
     *,
     vcov: str | None = None,
+    cluster: str | None = None,
     collinear: str = "drop",
 ) -> OrderedResult:
     """Estimate an ordered logit (proportional-odds) model.
@@ -358,6 +370,9 @@ def ologit(
         and case-insensitive (see :mod:`verimetrics.core.vcov`).
         Default (``None``): HC1 (Stata ``ologit, vce(robust)``).  Also
         ``"iid"`` (OIM), ``"HC0"``–``"HC3"``.
+    cluster : str, optional
+        Column with the clusters for cluster-robust standard errors: the sandwich
+        times G/(G-1), as Stata's ``vce(cluster)``.
 
     Returns
     -------
@@ -371,13 +386,14 @@ def ologit(
     >>> r = vm.ologit("y ~ x1 + x2 + x3", data=df)
     >>> r.tidy(); r.cutpoints; r.predict(type="probs")
     """
-    data = prepare_data(data)
+    data = prepare_data(data, cluster)
     vcov_token = resolve_vcov(
-        vcov, estimator="ologit()", accepted={"iid", "HC0", "HC1", "HC2", "HC3"},
+        vcov, estimator="ologit()", cluster=cluster,
+        accepted={"iid", "HC0", "HC1", "HC2", "HC3", "cluster"},
     )
     result = _fit_ordered(
         formula, data, distr="logit",
-        cov_type={"iid": "nonrobust"}.get(vcov_token, vcov_token),
+        cov_type={"iid": "nonrobust"}.get(vcov_token, vcov_token), cluster=cluster,
         collinear=collinear,
     )
     return stamp_sample(stamp_vcov(result, vcov_token), data)
@@ -388,6 +404,7 @@ def oprobit(
     data: pd.DataFrame,
     *,
     vcov: str | None = None,
+    cluster: str | None = None,
     collinear: str = "drop",
 ) -> OrderedResult:
     """Estimate an ordered probit model.
@@ -408,6 +425,9 @@ def oprobit(
         and case-insensitive (see :mod:`verimetrics.core.vcov`).
         Default (``None``): HC1 (Stata ``oprobit, vce(robust)``).  Also
         ``"iid"`` (OIM), ``"HC0"``–``"HC3"``.
+    cluster : str, optional
+        Column with the clusters for cluster-robust standard errors: the sandwich
+        times G/(G-1), as Stata's ``vce(cluster)``.
 
     Returns
     -------
@@ -415,13 +435,14 @@ def oprobit(
         Immutable result with ``.coefficients``, ``.cutpoints``, ``.tidy()``,
         ``.summary()``, ``.predict()``, and ``.margins()``.
     """
-    data = prepare_data(data)
+    data = prepare_data(data, cluster)
     vcov_token = resolve_vcov(
-        vcov, estimator="oprobit()", accepted={"iid", "HC0", "HC1", "HC2", "HC3"},
+        vcov, estimator="oprobit()", cluster=cluster,
+        accepted={"iid", "HC0", "HC1", "HC2", "HC3", "cluster"},
     )
     result = _fit_ordered(
         formula, data, distr="probit",
-        cov_type={"iid": "nonrobust"}.get(vcov_token, vcov_token),
+        cov_type={"iid": "nonrobust"}.get(vcov_token, vcov_token), cluster=cluster,
         collinear=collinear,
     )
     return stamp_sample(stamp_vcov(result, vcov_token), data)

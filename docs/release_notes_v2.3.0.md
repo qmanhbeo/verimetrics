@@ -1,6 +1,6 @@
 # verimetrics 2.3.0
 
-Replicating ten more papers and package examples found wrong numbers in the
+Replicating sixteen more papers and package examples found wrong numbers in the
 difference-in-differences, regression discontinuity, count, ordered and censored
 models; all are fixed and checked against R or Stata. `vm.etable` now writes Word
 tables. Upgrade with `pip install -U verimetrics`.
@@ -30,8 +30,14 @@ results. See [the 2.2.0 notes](release_notes_v2.2.0.md) if you are coming from 2
   bandwidth, the Imbens-Kalyanaraman bandwidth, and missing values.
 - **`poisson(vcov="iid")`** returned robust standard errors; weighted robust errors
   were too small.
-- **`nbreg`** could stop short of the maximum on a few thousand rows (a coefficient of
-  0.287 instead of 0.218), and ignored weights in its standard errors.
+- **`nbreg`**: with `fixed_effects=`, standard errors were 15 to 20% too small in our
+  example; a list of clusters used only the first; `dispersion="mean"` was not the NB1
+  model it promised; weights were ignored in standard errors; and the fit could stop
+  short of the maximum on a few thousand rows (a coefficient of 0.287 instead of 0.218).
+- **`ols` with two-way clusters, `nls` with any**: no small-sample correction, so errors
+  were 2.6% too small with 23 clusters. They now equal `fixest`'s and `reghdfe`'s.
+- **Two-step `gmm`** returned nonsense when a group with its own dummy had one
+  observation.
 - **`ologit` and `oprobit`**: `.vcov()` with `vcov="iid"` gave the cutpoint rows on
   another scale.
 - **`tobit`, `ologit`, `oprobit` and `poisson`** now converge fully; estimates could be
@@ -42,6 +48,8 @@ results. See [the 2.2.0 notes](release_notes_v2.2.0.md) if you are coming from 2
 
 ## Changed
 
+- **`nbreg` is fast with many dummies** (60 used to hang), and `nbreg` and `poisson`
+  accept every formula term.
 - **`iv` and `gmm` leave out redundant instruments and collinear regressors** with a
   warning, as Stata's `ivregress` does. `collinear="raise"` restores the old error.
 - **`abond(system=True)` works for any model**, and reproduces Roodman (2009).
@@ -52,10 +60,16 @@ results. See [the 2.2.0 notes](release_notes_v2.2.0.md) if you are coming from 2
 
 ## New
 
+- **`cluster=` in `logit`, `probit`, `ologit` and `oprobit`**, and two-way clusters in
+  `iv`.
+- `abond(instruments=)` for instruments from outside the model, and
+  `margins(at="mean", dummy=True)`, which is Stata's `dprobit`.
 - **`vm.etable([...]).to_docx("table.docx")`** writes a Word table with stars,
   standard errors in parentheses, the summary rows and the note. Install the extra
   with `pip install verimetrics[docx]`.
-- **Ten more [replications](https://github.com/qmanhbeo/verimetrics/blob/main/replication/README.md)**, fifteen in all:
+- **Sixteen more [replications](https://github.com/qmanhbeo/verimetrics/blob/main/replication/README.md)**, twenty-one in all:
+  Acemoglu et al. (2008), Cheng and Hoekstra (2013), Mankiw, Romer and Weil (1992),
+  Miguel et al. (2004), Nunn (2008), Nunn and Wantchekon (2011),
   Angrist and Krueger (1991), Angrist and Lavy (1999), Roodman (2009), Lee (2008),
   Callaway and Sant'Anna (2021), Sun and Abraham (2021), Zeileis, Kleiber and Jackman
   (2008), and the worked examples of Henningsen (tobit), Christensen (ordered logit)

@@ -19,6 +19,7 @@ def probit(
     data: pd.DataFrame,
     *,
     vcov: str | None = None,
+    cluster: str | None = None,
     collinear: str = "drop",
 ) -> BinaryResult:
     """Estimate a binary probit model.
@@ -35,6 +36,9 @@ def probit(
         Default (``None``): HC1, the sandwich times N/(N-1) that Stata
         ``probit, vce(robust)`` reports.  Also ``"iid"`` (OIM, Stata's
         default), ``"HC0"`` (plain sandwich), ``"HC1"``.
+    cluster : str, optional
+        Column with the clusters for cluster-robust standard errors: the sandwich
+        times G/(G-1), as Stata's ``vce(cluster)``.
     collinear : {"drop", "raise"}, default "drop"
         A regressor that is an exact linear combination of earlier ones is
         omitted, as Stata does, and listed in ``result.omitted``;
@@ -52,15 +56,17 @@ def probit(
     >>> r.tidy()
     >>> r.margins()
     """
-    data = prepare_data(data)
+    data = prepare_data(data, cluster)
     vcov_token = resolve_vcov(
-        vcov, estimator="probit()", accepted={"iid", "HC0", "HC1"},
+        vcov, estimator="probit()", cluster=cluster,
+        accepted={"iid", "HC0", "HC1", "cluster"},
     )
     _internal_cov = {"iid": "nonrobust"}.get(vcov_token, vcov_token)
     result = _probit_fit(
         formula=formula,
         data=data,
         cov_type=_internal_cov,
+        cluster=cluster,
         collinear=collinear,
     )
     return stamp_sample(stamp_vcov(result, vcov_token), data)
@@ -70,13 +76,16 @@ def _probit_fit(
     formula: str,
     data: pd.DataFrame,
     cov_type: str = "nonrobust",
+    cluster: str | None = None,
     collinear: str = "drop",
 ) -> BinaryResult:
-    call = _capture_call(formula=formula, cov_type=cov_type, model_type="probit")
+    call = _capture_call(
+        formula=formula, cov_type=cov_type, cluster=cluster, model_type="probit",
+    )
 
     cov_type = validate_cov_type(
         cov_type,
-        accepted={"nonrobust", "HC0", "HC1", "HC2", "HC3"},
+        accepted={"nonrobust", "HC0", "HC1", "HC2", "HC3", "cluster"},
         estimator="probit()",
     )
 
@@ -139,8 +148,13 @@ def _probit_fit(
     # Stata's vce(robust) is the sandwich times N/(N-1); statsmodels' own
     # "HC1" for ML models is the plain sandwich.  See
     # verimetrics.core.vcov.statsmodels_mle_cov.
+    groups = None
+    if cluster is not None:
+        if cluster not in data.columns:
+            raise errors.cluster_column_error(cluster, data.columns.tolist())
+        groups = pd.factorize(data.loc[XX.index, cluster])[0]
     sm_cov, sm_kwds = statsmodels_mle_cov(
-        {"nonrobust": "iid"}.get(cov_type, cov_type), len(y_arr),
+        {"nonrobust": "iid"}.get(cov_type, cov_type), len(y_arr), groups,
     )
     fit_kwargs: dict = {"disp": False, "cov_type": sm_cov}
     if sm_kwds:
@@ -167,7 +181,7 @@ def _probit_fit(
         nobs=int(fitted.nobs),
         df_resid=int(fitted.df_resid),
         df_model=int(fitted.df_model),
-        cov_type=cov_type,
+        cov_type=cov_type if cluster is None else f"cluster({cluster})",
         coefficients=pd.Series(coef_arr, index=XX.columns),
         std_errors=pd.Series(se_arr, index=XX.columns),
         z_stats=pd.Series(z_arr, index=XX.columns),

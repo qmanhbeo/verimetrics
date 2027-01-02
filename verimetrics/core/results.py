@@ -687,13 +687,22 @@ class BinaryResult(BaseModel):
             "\n======================================================================\n"
         )
 
-    def margins(self) -> pd.DataFrame:
+    def margins(self, at: str = "overall", dummy: bool = False) -> pd.DataFrame:
+        """Marginal effects on the probability, with delta-method standard errors.
+
+        ``at="overall"`` averages them over the sample (Stata ``margins, dydx(*)``);
+        ``at="mean"`` takes them at the means of the regressors (``atmeans``).
+        ``dummy=True`` gives 0/1 regressors the effect of a change from 0 to 1, so
+        ``margins(at="mean", dummy=True)`` is Stata's ``dprobit``.
+        """
+        if at not in ("overall", "mean"):
+            raise SpecificationError(f"margins(): at must be 'overall' or 'mean', got {at!r}.")
         if self._fit is None:
             raise RuntimeError(
                 "margins() requires a fitted statsmodels result. "
                 "This should not happen with the standard logit()/probit() API."
             )
-        margeff = self._fit.get_margeff(at="overall")
+        margeff = self._fit.get_margeff(at=at, dummy=dummy)
         non_const_vars = [c for c in self.coefficients.index if c != "Intercept"]
         df = pd.DataFrame({
             "term": non_const_vars,

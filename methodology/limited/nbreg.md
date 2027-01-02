@@ -21,9 +21,8 @@ assumption. Two variance structures are supported:
 
 | `dispersion` | Name | Variance `Var(y_i | x_i)`            | Stata `nbreg` flag |
 |--------------|------|--------------------------------------|--------------------|
-| `"const"`    | NB2  | `μ + α·μ²`  (DEFAULT)                | `dispersion(mean)` |
-| `"mean"`     | NB1  | `μ·(1 + α)`                          | `dispersion(mean)` |
-| `"const_stata"` | NB2 (Stata `constant`) | `μ·(1 + δ)`, `δ = exp(lndelta)` | `dispersion(constant)` |
+| `"nb2"` (also `"const"`) | NB2 | `μ + α·μ²` (DEFAULT)        | `dispersion(mean)` |
+| `"nb1"` (also `"const_stata"`, `"mean"`) | NB1 | `μ·(1 + α)` | `dispersion(constant)`, `δ = α` |
 
 `α > 0` is the **overdispersion** parameter (Stata `e(alpha)`). We additionally
 report `lnalpha = log(α)` (Stata `e(lnalpha)`) and `theta = 1/α` (R
@@ -37,24 +36,25 @@ report `lnalpha = log(α)` (Stata `e(lnalpha)`) and `theta = 1/α` (R
       + logΓ(y_i + 1/α) − logΓ(1/α) − logΓ(y_i + 1)
 ```
 
-### 1.2 Likelihood (NB1, Hilbe)
+### 1.2 Likelihood (NB1)
 
-```
-ℓ_i = y_i·log(μ_i) − (y_i + 1/α)·log(μ_i + α)
-      + (1/α)·log(α) + logΓ(y_i + 1/α) − logΓ(1/α) − logΓ(y_i + 1)
-```
+Gamma-Poisson with shape `μ/δ`, which is Stata's `dispersion(constant)`. Until 2.2
+`dispersion="mean"` used the NB2 kernel without the normalizing terms: its slopes were
+those of NB2, its intercept off by `2 log α` and its standard errors meaningless.
 
-### 1.3 Estimation
+### 1.3 Fit and covariance (2.3)
 
-* **Pooled** (`fixed_effects=None`): joint MLE of `(β, α)` by BFGS (Nelder-Mead
-  fallback) on the negative log-likelihood — exact to machine precision.
-* **Fixed effects**: GLM IRLS with `W_i = μ_i² / Var(μ_i)`, working response
-  `z_i = η_i + (y_i − μ_i)/μ_i`, and the FE absorbed by **iterative
-  within-demeaning** (Gauss-Seidel alternating projections) of the weighted
-  design. `α` is profiled out by 1-D Brent maximization of the NB
-  log-likelihood at each outer iteration.
+`_parts` holds the exact score and observed information of each row in `(log μ, log α)`.
+The pooled fit is Newton's method on them. `_nb_vcov` is the only covariance routine:
 
----
+- **Stata and fixest** invert the information of `(β, log α)` and use the scores of both
+  in robust and clustered errors. Checked on the 17 models of Cheng and Hoekstra (2013).
+- **R `glm.nb`** (pooled NB2, `convention="r"`) takes α as known, expected information.
+- **Fixed effects** are removed from the regressors, and from the cross-derivative of α,
+  by weighted least squares with the observed information as weights. This is the β block
+  a model with dummies has. Until 2.2 they were not removed, and errors were 15 to 20% too
+  small. fixest's robust scores treat α slightly differently: agreement is 1e-8 for `iid`
+  and about 1e-4 for robust and clustered errors.
 
 ## 2. Standard errors — the convention crosswalk (ROOT CAUSE, rule 16)
 
@@ -157,7 +157,7 @@ r.margins()        # AME on count scale
 r.predict()        # fitted conditional means
 
 # Pooled NB1
-r1 = vm.nbreg("y ~ x1 + x2", data=df, dispersion="mean")
+r1 = vm.nbreg("y ~ x1 + x2", data=df, dispersion="nb1")
 
 # Stata nbreg, dispersion(constant) MLE (== Stata to machine precision)
 rc = vm.nbreg("y ~ x1 + x2", data=df, dispersion="const_stata")

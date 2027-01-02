@@ -75,8 +75,8 @@ where the WLS fit is delegated entirely to statsmodels `WLS.fit()` (only single-
 - Coefficients `β̂`
 - Standard errors `SE(β̂_j)` — type depends on `cov_type`
 - t-statistics `t_j = β̂_j / SE(β̂_j)`
-- p-values (normal-based for multi-way cluster and HAC; t-based for statsmodels-backed paths)
-- 95% confidence intervals `β̂_j ± 1.96 × SE(β̂_j)` (normal-based for multi-way cluster and HAC; t-based otherwise)
+- p-values (normal-based for HAC; t-based otherwise, with `G - 1` degrees of freedom under clustering)
+- 95% confidence intervals `β̂_j ± 1.96 × SE(β̂_j)` (normal-based for HAC; t-based otherwise)
 - R², adjusted R², F-statistic (robust Wald F for non-classical cov types), log-likelihood, AIC, BIC
 - Condition number (scaled, no-intercept)
 
@@ -138,6 +138,13 @@ V = \sum_{s=1}^{|S|} (-1)^{s+1} \sum_{C \subseteq S, |C|=s} V_{\cap_{j\in C} g_j
 
 The `_minik_contribution` function sum-of-outer-products within each cluster level, combined over intersections using composite integer labels (`label1 × (max(label2)+2) + label2`).
 
+Until 2.2 there was no small-sample factor and inference was normal, so two-way errors
+were too small (2.6% with 23 clusters). When the sum has negative eigenvalues they are set
+to zero with a warning (`repair_covariance`), as `cgmreg`, `reghdfe` and `fixest` do. This
+reproduces the `cgmreg` logs of Nunn and Wantchekon (2011), where seven eigenvalues are negative.
+`iv` has one factor per term, as adding up `ivreg` covariances does, and no repair: that
+is how their 2SLS errors were computed, to seven digits.
+
 ### Newey-West HAC Implementation
 
 The long-run covariance is computed with a Bartlett kernel:
@@ -157,7 +164,7 @@ where `e_t` are OLS residuals and `L` is the `lags` parameter. When `hac_adjust=
 ### Default Behavior
 
 - **Default `cov_type`**: `"HC2"`
-- **Inference for multi-way cluster and HAC**: z-based (normal approximation), not t-based. Standard errors use 1.96 for 95% confidence intervals. This differs from Stata and statsmodels, which use t-distributions with various degrees-of-freedom approximations.
+- **Inference for HAC**: z-based (normal approximation), not t-based. Standard errors use 1.96 for 95% confidence intervals. This differs from Stata and statsmodels, which use t-distributions with various degrees-of-freedom approximations.
 - **F-statistic**: For robust cov types, statsmodels computes a robust Wald F-statistic (heteroskedasticity-consistent). The F-distribution approximation may differ from Stata's small-sample corrections.
 
 ### Technical Deviations from External Software
@@ -165,7 +172,7 @@ where `e_t` are OLS residuals and `L` is the `lags` parameter. When `hac_adjust=
 | Feature | verimetrics | Stata | R |
 |---------|------------|-------|---|
 | Default robust SE | HC2 | HC1 (pre-14); HC2 (14+) | HC2 (`vcovHC`) |
-| Multi-way cluster t-dist | z-based (normal) | `reghdfe` uses t with `min(G, N−k)` df | `vcovCL` uses z-based |
+| Multi-way cluster | factor `(N−1)/(N−K) · G/(G−1)`, t with `G − 1` df, `G` the fewest clusters | the same in `reghdfe` | the same in `fixest`; `vcovCL` has one factor per term |
 | HAC N/(N−K) adjustment | Off by default (`hac_adjust=False`) | Always on (`newey`) | Off by default (`adjust=FALSE`) |
 | HAC lags | User-specified (required) | Default `floor(N^{1/4})` or `floor(T^{1/4})` | User-specified |
 | Conf int for cluster SE | z-based (1.96) | t-based | t-based (various df) |
@@ -364,7 +371,7 @@ r2 = ctx.ols("income ~ education + age", cluster="province")
 5. **Weights + single cluster**: Delegated to statsmodels WLS (single-cluster only; multi-way not supported).
 6. **No bootstrap inference**: All standard errors are analytic.
 7. **No FWL residualization**: For absorbing high-dimensional fixed effects, use `fe()` instead.
-8. **Normal-based CIs for multi-way cluster and HAC**: Uses 1.96 instead of t-based critical values with cluster-adjusted df.
+8. **Normal-based CIs for HAC**: Uses 1.96 instead of t-based critical values with cluster-adjusted df.
 9. **No Stata `newey` auto-lag selection**: The `lags` parameter is required (no `floor(N^{1/4})` default).
 10. **`plot()` deprecated in v0.8**: Scheduled for removal in v0.9.
 
