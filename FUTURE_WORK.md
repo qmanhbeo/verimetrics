@@ -810,3 +810,24 @@ case. Either compute J with the requested covariance or rename the attribute.
   checked against one printed coefficient only.
 - Forward orthogonal deviations, and the Hahn-Hausman-Kuersteiner estimator
   (columns 9-12 of Table 2 in Acemoglu et al. 2019), are not available.
+- `poisson()`: no pooled model without fixed effects, no `C()` terms and no HC0; the
+  robust standard error of Zeileis, Kleiber and Jackman (2008) is HC0, so one of their
+  60 numbers differs.
+- `nbreg()` names the two dispersion parametrisations the other way round from Stata.
+- `did_cs()` defaults to not-yet-treated controls; R `did` and Stata `csdid` default
+  to never-treated. It has no pre-treatment cells, its bootstrap weighting is not
+  reviewed, and `vcov="HAC"` is a project convention.
+- `event_study()` and `did()` take no weights. `event_study()` drops never-treated
+  units; should it use them as controls, as Stata's `eventdd` does? The parity
+  fixtures expect today's behaviour.
+- `did_sa().nobs` counts every row of the data, not the rows used in the fit.
+  `did_sa.R` should call `r2(est, "r2")` when it is next run with fixest.
+- `rdd()`: the Imbens-Kalyanaraman bandwidth is checked against the working paper,
+  not the journal version; Lee's clustered standard errors cannot be reproduced
+  because the public data has no cluster id.
+- `etable`: no custom rows (long-run effects, overall ATT, sigma, cutpoints); cannot
+  put differently named terms on one row; shows no N for `abond`; its "Fixed
+  effects" row is wrong for `did_cs`. The LaTeX output is not compiled in CI.
+- Set aside for lack of a reachable printed source: Abadie, Diamond and Hainmueller
+  (2010) and the Basque example of the Synth article, Pfaff's `vars` article,
+  Cheng and Hoekstra (2013) and Stevenson and Wolfers (2006).
