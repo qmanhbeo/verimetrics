@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the Sun & Abraham (2021) example in fixest's walkthrough.
 
@@ -82,6 +82,13 @@ def check(value, printed):
     return "match" if rounded == target else "DIFFERENT"
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     fit = vm.did_sa(df, outcome="y", cohort="year_treated", period="year",
@@ -139,9 +146,7 @@ def manuscript_table(fit, results):
     built with vm.etable, in LaTeX. The ATT is an aggregate, not a
     coefficient, so etable has no row for it."""
     table = vm.etable({"Sun-Abraham": fit}, digits=4, stats=("vcov",))
-    (results / "sunab.tex").write_text(
-        table.to_latex(caption="Sun-Abraham estimates on fixest's base_stagg",
-                       label="tab:sunab") + "\n", encoding="utf-8")
+    save_table(table, results / "sunab.tex", "Sun-Abraham estimates on fixest's base_stagg", "tab:sunab")
 
 
 if __name__ == "__main__":

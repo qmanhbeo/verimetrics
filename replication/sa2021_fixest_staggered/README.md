@@ -10,7 +10,7 @@ years 2 to 10 or never (cohort coded 10000), with an average true effect of -1.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [the cohort-by-period estimates](results/sunab.tex)
-  built with `vm.etable`, in LaTeX. The ATT is not in it: `etable` shows
+  built with `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`). The ATT is not in it: `etable` shows
   coefficients only.
 
 ```python
@@ -30,7 +30,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
