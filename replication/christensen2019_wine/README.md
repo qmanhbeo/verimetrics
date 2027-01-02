@@ -10,7 +10,7 @@ ratings in all.
 - **Results:** [results/tables.md](results/tables.md), and every number at full
   precision in [results/comparison.csv](results/comparison.csv)
 - **Table for a paper:** [the two models](results/clm.tex) built with
-  `vm.etable`, in LaTeX. The thresholds are not in it: `etable` shows what
+  `vm.etable`, in LaTeX and Word (a `.docx` beside each `.tex`). The thresholds are not in it: `etable` shows what
   `tidy()` lists, which is the slopes.
 
 ```python
@@ -30,7 +30,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install verimetrics pyreadr
+pip install "verimetrics[docx]" pyreadr
 python replicate.py
 ```
 
