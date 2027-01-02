@@ -47,8 +47,12 @@ def _manual_minik(Xv, resid, groups):
             for d in combo[1:]:
                 inter = inter * (groups[d].max() + 2) + groups[d]
             Bt += sign * B(inter)
-    d = np.diag(XtX_inv @ Bt @ XtX_inv)
-    return np.sqrt(np.where(d > 0, d, np.nan))
+    # fixest and reghdfe: factor with the fewest clusters, negative eigenvalues to 0
+    n, k = Xv.shape
+    G = min(len(np.unique(g)) for g in groups)
+    V = XtX_inv @ Bt @ XtX_inv * (n - 1) / (n - k) * G / (G - 1)
+    values, vectors = np.linalg.eigh(V)
+    return np.sqrt(np.diag((vectors * np.maximum(values, 0)) @ vectors.T))
 
 
 @pytest.mark.parametrize("clusters", [["firm", "year"], ["firm", "year", "industry"]],
@@ -60,7 +64,7 @@ def test_multiway_cluster_matches_manual_minik(clusters):
     resid = sm.OLS(df["y"], Xv).fit().resid.values
     groups = [df[c].values.astype(int) for c in clusters]
     np.testing.assert_allclose(r.std_errors.values, _manual_minik(Xv, resid, groups),
-                               rtol=1e-9, equal_nan=True)
+                               rtol=1e-9)
     assert r.vcov_label.startswith("cluster(")
 
 

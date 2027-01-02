@@ -475,13 +475,22 @@ def _nls_fit(
             V = sigma2 * JtJ_inv
             cov_label = "nonrobust"
         elif cov_type == "cluster":
-            from verimetrics.core.cov import _as_int_labels, multiway_cluster_cov
+            from verimetrics.core.cov import (
+                _as_int_labels,
+                multiway_cluster_cov,
+                repair_covariance,
+            )
 
             groups = [
-                _as_int_labels(data[c].to_numpy(dtype=float)[keep])
+                _as_int_labels(data[c].to_numpy()[keep])
                 for c in clusters
             ]
-            V = multiway_cluster_cov(J_mean, resid_sol, groups)
+            # Small-sample factor of Stata's nl, vce(cluster).
+            G = min(len(np.unique(g)) for g in groups)
+            V = (n_obs - 1) / (n_obs - k) * G / (G - 1) * multiway_cluster_cov(
+                J_mean, resid_sol, groups)
+            if len(groups) > 1:
+                V = repair_covariance(V, "nls()")
             cov_label = "cluster(" + ", ".join(clusters) + ")"
         else:  # HAC
             from verimetrics.core.cov import _as_int_labels, newey_west_cov
@@ -491,7 +500,7 @@ def _nls_fit(
             # time=...).  A cluster id (when ``cluster`` is a string) aggregates
             # scores across entities first, matching Stata's panel HAC.
             cl = (
-                _as_int_labels(data[cluster].to_numpy(dtype=float)[keep])
+                _as_int_labels(data[cluster].to_numpy()[keep])
                 if isinstance(cluster, str)
                 else None
             )

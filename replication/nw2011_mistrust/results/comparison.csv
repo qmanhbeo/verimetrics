@@ -1,0 +1,183 @@
+table,row,column,statistic,published,verimetrics,status
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,1,coefficient,-0.00068,-0.000679,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,1,standard error,0.00014,0.000142,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,2,coefficient,-0.019,-0.018836,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,2,standard error,0.005,0.005105,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,3,coefficient,-0.531,-0.531278,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,3,standard error,0.147,0.147183,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,4,coefficient,-0.037,-0.037429,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,4,standard error,0.014,0.013841,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,5,coefficient,-0.159,-0.159265,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,5,standard error,0.034,0.033888,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,6,coefficient,-0.743,-0.743457,match
+"Table 1: trust of neighbors, six measures of slave exports",Slave exports,6,standard error,0.187,0.187262,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,1,coefficient,0.00015,0.000145,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,2,coefficient,0.005,0.005152,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,3,coefficient,0.147,0.146748,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,4,coefficient,0.014,0.014147,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,5,coefficient,0.034,0.034266,match
+"Table 1: trust of neighbors, six measures of slave exports",Clustered by ethnicity and district,6,coefficient,0.187,0.187043,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,1,coefficient,"20,027",20027.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,2,coefficient,"20,027",20027.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,3,coefficient,"17,644",17644.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,4,coefficient,"20,027",20027.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,5,coefficient,"20,027",20027.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Observations,6,coefficient,"17,644",17644.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,1,coefficient,185,185.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,2,coefficient,185,185.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,3,coefficient,157,157.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,4,coefficient,185,185.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,5,coefficient,185,185.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Ethnicities,6,coefficient,157,157.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,1,coefficient,"1,257",1257.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,2,coefficient,"1,257",1257.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,3,coefficient,"1,214",1214.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,4,coefficient,"1,257",1257.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,5,coefficient,"1,257",1257.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",Districts,6,coefficient,"1,214",1214.000000,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,1,coefficient,0.16,0.155833,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,2,coefficient,0.16,0.156330,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,3,coefficient,0.15,0.147118,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,4,coefficient,0.15,0.150413,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,5,coefficient,0.16,0.156211,match
+"Table 1: trust of neighbors, six measures of slave exports",R-squared,6,coefficient,0.15,0.147210,match
+Table 2: five measures of trust,Slave exports,1,coefficient,-0.133,-0.133002,match
+Table 2: five measures of trust,Slave exports,1,standard error,0.037,0.036540,match
+Table 2: five measures of trust,Slave exports,2,coefficient,-0.159,-0.159265,match
+Table 2: five measures of trust,Slave exports,2,standard error,0.034,0.034266,match
+Table 2: five measures of trust,Slave exports,3,coefficient,-0.111,-0.110552,match
+Table 2: five measures of trust,Slave exports,3,standard error,0.021,0.021402,match
+Table 2: five measures of trust,Slave exports,4,coefficient,-0.144,-0.143973,match
+Table 2: five measures of trust,Slave exports,4,standard error,0.032,0.032193,match
+Table 2: five measures of trust,Slave exports,5,coefficient,-0.097,-0.096887,match
+Table 2: five measures of trust,Slave exports,5,standard error,0.028,0.027680,match
+Table 2: five measures of trust,Observations,1,coefficient,"20,062",20062.000000,match
+Table 2: five measures of trust,Observations,2,coefficient,"20,027",20027.000000,match
+Table 2: five measures of trust,Observations,3,coefficient,"19,733",19733.000000,match
+Table 2: five measures of trust,Observations,4,coefficient,"19,952",19952.000000,match
+Table 2: five measures of trust,Observations,5,coefficient,"19,765",19765.000000,match
+Table 2: five measures of trust,Ethnicities,1,coefficient,185,185.000000,match
+Table 2: five measures of trust,Ethnicities,2,coefficient,185,185.000000,match
+Table 2: five measures of trust,Ethnicities,3,coefficient,185,185.000000,match
+Table 2: five measures of trust,Ethnicities,4,coefficient,185,185.000000,match
+Table 2: five measures of trust,Ethnicities,5,coefficient,185,185.000000,match
+Table 2: five measures of trust,Districts,1,coefficient,"1,257",1257.000000,match
+Table 2: five measures of trust,Districts,2,coefficient,"1,257",1257.000000,match
+Table 2: five measures of trust,Districts,3,coefficient,"1,283",1283.000000,match
+Table 2: five measures of trust,Districts,4,coefficient,"1,257",1257.000000,match
+Table 2: five measures of trust,Districts,5,coefficient,"1,255",1255.000000,match
+Table 2: five measures of trust,R-squared,1,coefficient,0.13,0.133049,match
+Table 2: five measures of trust,R-squared,2,coefficient,0.16,0.156211,match
+Table 2: five measures of trust,R-squared,3,coefficient,0.20,0.195997,match
+Table 2: five measures of trust,R-squared,4,coefficient,0.14,0.144434,match
+Table 2: five measures of trust,R-squared,5,coefficient,0.11,0.112009,match
+Table 3: with colonial controls,Slave exports,1,coefficient,-0.178,-0.178375,match
+Table 3: with colonial controls,Slave exports,1,standard error,0.032,0.031708,match
+Table 3: with colonial controls,Slave exports,2,coefficient,-0.202,-0.201960,match
+Table 3: with colonial controls,Slave exports,2,standard error,0.031,0.030567,match
+Table 3: with colonial controls,Slave exports,3,coefficient,-0.129,-0.128787,match
+Table 3: with colonial controls,Slave exports,3,standard error,0.022,0.021488,DIFFERENT
+Table 3: with colonial controls,Slave exports,4,coefficient,-0.188,-0.187672,match
+Table 3: with colonial controls,Slave exports,4,standard error,0.033,0.032246,DIFFERENT
+Table 3: with colonial controls,Slave exports,5,coefficient,-0.115,-0.115144,match
+Table 3: with colonial controls,Slave exports,5,standard error,0.030,0.029732,match
+Table 3: with colonial controls,Observations,1,coefficient,"16,709",16709.000000,match
+Table 3: with colonial controls,Observations,2,coefficient,"16,679",16679.000000,match
+Table 3: with colonial controls,Observations,3,coefficient,"15,905",15905.000000,match
+Table 3: with colonial controls,Observations,4,coefficient,"16,636",16636.000000,match
+Table 3: with colonial controls,Observations,5,coefficient,"16,473",16473.000000,match
+Table 3: with colonial controls,Ethnicities,1,coefficient,147,147.000000,match
+Table 3: with colonial controls,Ethnicities,2,coefficient,147,147.000000,match
+Table 3: with colonial controls,Ethnicities,3,coefficient,146,146.000000,match
+Table 3: with colonial controls,Ethnicities,4,coefficient,147,147.000000,match
+Table 3: with colonial controls,Ethnicities,5,coefficient,147,147.000000,match
+Table 3: with colonial controls,Districts,1,coefficient,"1,187",1187.000000,match
+Table 3: with colonial controls,Districts,2,coefficient,"1,187",1187.000000,match
+Table 3: with colonial controls,Districts,3,coefficient,"1,194",1194.000000,match
+Table 3: with colonial controls,Districts,4,coefficient,"1,186",1186.000000,match
+Table 3: with colonial controls,Districts,5,coefficient,"1,184",1184.000000,match
+Table 3: with colonial controls,R-squared,1,coefficient,0.13,0.130408,match
+Table 3: with colonial controls,R-squared,2,coefficient,0.16,0.159821,match
+Table 3: with colonial controls,R-squared,3,coefficient,0.21,0.205694,match
+Table 3: with colonial controls,R-squared,4,coefficient,0.16,0.155363,match
+Table 3: with colonial controls,R-squared,5,coefficient,0.12,0.118544,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,1,coefficient,-0.190,-0.189538,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,1,standard error,0.067,0.067447,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,2,coefficient,-0.245,-0.245355,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,2,standard error,0.070,0.069863,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,3,coefficient,-0.221,-0.220649,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,3,standard error,0.060,0.060117,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,4,coefficient,-0.251,-0.250743,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,4,standard error,0.088,0.087589,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,5,coefficient,-0.174,-0.174221,match
+"Table 5: 2SLS, distance to the coast as the instrument",Slave exports,5,standard error,0.080,0.080345,match
+"Table 5: 2SLS, distance to the coast as the instrument",R-squared,1,coefficient,0.13,0.130374,match
+"Table 5: 2SLS, distance to the coast as the instrument",R-squared,2,coefficient,0.16,0.159357,match
+"Table 5: 2SLS, distance to the coast as the instrument",R-squared,3,coefficient,0.20,0.204003,match
+"Table 5: 2SLS, distance to the coast as the instrument",R-squared,4,coefficient,0.15,0.154372,match
+"Table 5: 2SLS, distance to the coast as the instrument",R-squared,5,coefficient,0.12,0.117658,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,1,coefficient,-0.0014,-0.001387,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,1,standard error,0.0003,0.000268,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,2,coefficient,-0.0014,-0.001385,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,2,standard error,0.0003,0.000268,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,3,coefficient,-0.0014,-0.001377,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,3,standard error,0.0003,0.000263,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,4,coefficient,-0.0014,-0.001394,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,4,standard error,0.0003,0.000268,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,5,coefficient,-0.0014,-0.001386,match
+"Table 5: 2SLS, distance to the coast as the instrument",First stage: distance to coast,5,standard error,0.0003,0.000267,match
+"Table 5: 2SLS, distance to the coast as the instrument",Observations,1,coefficient,"16,709",16709.000000,match
+"Table 5: 2SLS, distance to the coast as the instrument",Observations,2,coefficient,"16,679",16679.000000,match
+"Table 5: 2SLS, distance to the coast as the instrument",Observations,3,coefficient,"15,905",15905.000000,match
+"Table 5: 2SLS, distance to the coast as the instrument",Observations,4,coefficient,"16,636",16636.000000,match
+"Table 5: 2SLS, distance to the coast as the instrument",Observations,5,coefficient,"16,473",16473.000000,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage F,1,coefficient,26.9,26.878919,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage F,2,coefficient,26.8,26.753210,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage F,3,coefficient,27.4,27.367025,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage F,4,coefficient,27.1,27.091860,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage F,5,coefficient,27.0,26.984678,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage R-squared,1,coefficient,0.81,0.807025,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage R-squared,2,coefficient,0.81,0.806927,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage R-squared,3,coefficient,0.81,0.809725,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage R-squared,4,coefficient,0.81,0.807228,match
+"Table 5: 2SLS, distance to the coast as the instrument",First-stage R-squared,5,coefficient,0.81,0.806876,match
+"Table 6: 2SLS, more controls",Slave exports,1,coefficient,-0.172,-0.172475,match
+"Table 6: 2SLS, more controls",Slave exports,1,standard error,0.076,0.075604,match
+"Table 6: 2SLS, more controls",Slave exports,2,coefficient,-0.271,-0.271073,match
+"Table 6: 2SLS, more controls",Slave exports,2,standard error,0.088,0.087691,match
+"Table 6: 2SLS, more controls",Slave exports,3,coefficient,-0.262,-0.261624,match
+"Table 6: 2SLS, more controls",Slave exports,3,standard error,0.075,0.076544,DIFFERENT
+"Table 6: 2SLS, more controls",Slave exports,4,coefficient,-0.254,-0.253775,match
+"Table 6: 2SLS, more controls",Slave exports,4,standard error,0.109,0.108758,match
+"Table 6: 2SLS, more controls",Slave exports,5,coefficient,-0.189,-0.189319,match
+"Table 6: 2SLS, more controls",Slave exports,5,standard error,0.103,0.103059,match
+"Table 6: 2SLS, more controls",R-squared,1,coefficient,0.13,0.130646,match
+"Table 6: 2SLS, more controls",R-squared,2,coefficient,0.16,0.158782,match
+"Table 6: 2SLS, more controls",R-squared,3,coefficient,0.20,0.202497,match
+"Table 6: 2SLS, more controls",R-squared,4,coefficient,0.15,0.154791,match
+"Table 6: 2SLS, more controls",R-squared,5,coefficient,0.12,0.117591,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,1,coefficient,-0.0015,-0.001472,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,1,standard error,0.0003,0.000316,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,2,coefficient,-0.0015,-0.001470,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,2,standard error,0.0003,0.000316,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,3,coefficient,-0.0015,-0.001453,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,3,standard error,0.0003,0.000308,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,4,coefficient,-0.0015,-0.001479,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,4,standard error,0.0003,0.000317,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,5,coefficient,-0.0015,-0.001469,match
+"Table 6: 2SLS, more controls",First stage: distance to coast,5,standard error,0.0003,0.000316,match
+"Table 6: 2SLS, more controls",Observations,1,coefficient,"16,709",16709.000000,match
+"Table 6: 2SLS, more controls",Observations,2,coefficient,"16,679",16679.000000,match
+"Table 6: 2SLS, more controls",Observations,3,coefficient,"15,905",15905.000000,match
+"Table 6: 2SLS, more controls",Observations,4,coefficient,"16,636",16636.000000,match
+"Table 6: 2SLS, more controls",Observations,5,coefficient,"16,473",16473.000000,match
+"Table 6: 2SLS, more controls",First-stage F,1,coefficient,21.7,21.655774,match
+"Table 6: 2SLS, more controls",First-stage F,2,coefficient,21.6,21.577525,match
+"Table 6: 2SLS, more controls",First-stage F,3,coefficient,22.2,22.209180,match
+"Table 6: 2SLS, more controls",First-stage F,4,coefficient,21.8,21.786609,match
+"Table 6: 2SLS, more controls",First-stage F,5,coefficient,21.6,21.567259,match
+"Table 6: 2SLS, more controls",First-stage R-squared,1,coefficient,0.81,0.807790,match
+"Table 6: 2SLS, more controls",First-stage R-squared,2,coefficient,0.81,0.807680,match
+"Table 6: 2SLS, more controls",First-stage R-squared,3,coefficient,0.81,0.810331,match
+"Table 6: 2SLS, more controls",First-stage R-squared,4,coefficient,0.81,0.808004,match
+"Table 6: 2SLS, more controls",First-stage R-squared,5,coefficient,0.81,0.807639,match

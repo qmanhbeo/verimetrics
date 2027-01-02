@@ -27,7 +27,7 @@ from verimetrics._internal.collinear import (
     report_omitted_instruments,
     triangular_factor,
 )
-from verimetrics.errors import CollinearityError, ConventionWarning, DataError, RowsDroppedWarning, SpecificationError
+from verimetrics.errors import CollinearityError, ConventionWarning, RowsDroppedWarning, SpecificationError
 from verimetrics._internal.formula import WEIGHTS, attach_weights, group_columns, prepare_data
 
 # One-time footgun warnings (rule 18): fired at most once per process so they
@@ -409,17 +409,17 @@ def _iv_fit(
         )
 
     if cluster is not None:
-        if isinstance(cluster, (list, tuple)):
-            if len(cluster) > 1:
-                raise NotImplementedError(
-                    "iv(): multi-way clustering is not supported for IV-2SLS. "
-                    "pyfixest CRV1 only supports one-way clustering for IV. "
-                    "Pass a single cluster column (e.g. cluster='firm'). "
-                    "For multi-way clustered IV, use linearmodels directly."
-                )
-            cluster = cluster[0]
-        if cluster not in data.columns:
-            raise errors.missing_column_error(cluster, data.columns.tolist())
+        names = [cluster] if isinstance(cluster, str) else list(cluster)
+        for name in names:
+            if name not in data.columns:
+                raise errors.missing_column_error(name, data.columns.tolist())
+        if len(names) > 2 or (len(names) > 1 and has_fe):
+            raise NotImplementedError(
+                "iv(): clusters in more than two dimensions, and in two with entity=, "
+                "time_fe= or fixed_effects=, are not supported. For two, put the fixed "
+                "effects in the formula as C(...)."
+            )
+        cluster = names[0] if len(names) == 1 else names
 
     if cov_type == "HAC":
         if lags is None:
@@ -817,13 +817,9 @@ def _iv_linearmodels_path(
     # Get cluster array from original data if needed
     cluster_arr = None
     if cluster is not None:
-        original_data = parsed.get("original_data")
-        if original_data is not None and cluster in original_data.columns:
-            cluster_arr = original_data.loc[parsed["index"], cluster].values
-        else:
-            raise DataError(
-                f"iv(): cluster column '{cluster}' not found in data."
-            )
+        names = [cluster] if isinstance(cluster, str) else list(cluster)
+        codes = [pd.factorize(parsed["original_data"].loc[parsed["index"], c])[0] for c in names]
+        cluster_arr = np.column_stack(codes)
 
     from linearmodels.iv import IV2SLS as LM_IV2SLS
     try:
@@ -836,7 +832,7 @@ def _iv_linearmodels_path(
                 clusters=cluster_arr,
                 debiased=debiased,
             )
-            cov_label = f"clustered({cluster})"
+            cov_label = f"clustered({', '.join(names)})"
         elif cov_type == "HAC":
             fitted = LM_IV2SLS(y_arr, X_exog, X_endog, Z_arr).fit(
                 cov_type="kernel",
@@ -1046,9 +1042,8 @@ def _first_stage_diagnostics(
         if Z is None:
             cov = sigma[j, j] * first["Z_inv"] @ first["Z_inv"].T
         elif cluster_arr is not None:
-            codes = pd.factorize(cluster_arr)[0]
-            g = codes.max() + 1
-            cov = multiway_cluster_cov(Z, resid, [codes])
+            g = int(cluster_arr.max(axis=0).min()) + 1
+            cov = multiway_cluster_cov(Z, resid, list(cluster_arr.T))
             cov *= g / (g - 1) * (n - 1) / (n - k) if g > 1 else float("nan")
         elif cov_type == "HAC":
             assert lags is not None

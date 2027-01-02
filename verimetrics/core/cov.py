@@ -1,8 +1,9 @@
+import warnings
 from itertools import combinations
 
 import numpy as np
 from verimetrics._internal.collinear import triangular_factor
-from verimetrics.errors import DataError, SpecificationError
+from verimetrics.errors import DataError, NumericalWarning, SpecificationError
 
 
 def group_sums(v: np.ndarray, groups: np.ndarray) -> np.ndarray:
@@ -54,13 +55,26 @@ def multiway_cluster_cov(
                     inter = inter * (groups[d].max() + 2) + groups[d].astype(np.int64)
             B_total += sign * _minik_contribution(X, scores, inter)
     V = XtX_inv @ B_total @ XtX_inv
-    # The minik estimator can yield a non-positive variance for a coefficient
-    # in finite samples (e.g. with nearly nested clusters).  Report those as
-    # NaN rather than a silently wrong (negative) standard error.
-    diag_v = np.diag(V).copy()
-    diag_v = np.where(diag_v > 0, diag_v, np.nan)
-    np.fill_diagonal(V, diag_v)
-    return V
+    return np.asarray(V)  # see repair_covariance()
+
+
+def repair_covariance(V: np.ndarray, estimator: str) -> np.ndarray:
+    """Set the negative eigenvalues of a multi-way cluster covariance to zero.
+
+    The sum over cluster intersections need not be positive semi-definite, above
+    all with many regressors.  Cameron, Gelbach and Miller (2011) propose this
+    repair; ``cgmreg``, ``reghdfe`` and ``fixest`` apply it too.
+    """
+    values, vectors = np.linalg.eigh((V + V.T) / 2.0)
+    if values[0] >= -1e-12 * abs(values[-1]):
+        return V
+    warnings.warn(
+        f"{estimator}: the multi-way cluster covariance has negative eigenvalues, which "
+        "were set to zero (Cameron, Gelbach and Miller 2011), as Stata's reghdfe and R's "
+        "fixest do.",
+        NumericalWarning, stacklevel=5,
+    )
+    return np.asarray((vectors * np.maximum(values, 0.0)) @ vectors.T)
 
 
 def newey_west_cov(

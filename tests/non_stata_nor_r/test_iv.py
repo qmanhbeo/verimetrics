@@ -102,7 +102,7 @@ def test_iv_labels_coefficients_by_variable_name(df_iv, kwargs):
         ("y ~ 1 | nonexistent ~ z1 + z2", {}, ValueError, "Column.*not found"),
         ("y ~ w | x ~ z1", {"vcov": "cluster"}, ValueError, "cluster"),
         ("y ~ w | x ~ z1", {"cluster": "nope"}, ValueError, "not found"),
-        ("y ~ w | x ~ z1", {"cluster": ["firm", "w"]}, NotImplementedError, "multi-way"),
+        ("y ~ w | x ~ z1", {"cluster": ["firm", "w", "z1"]}, NotImplementedError, "two dimensions"),
     ],
     ids=["no_pipe", "missing_column", "clustered_without_cluster", "missing_cluster_column",
          "multiway_cluster"],

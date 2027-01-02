@@ -675,7 +675,7 @@ def _ols_multiway_cluster_path(
 ) -> OLSResult:
     """Run OLS with multi-way clustering via Cameron-Gelbach-Miller (2011)."""
     import statsmodels.api as sm
-    from verimetrics.core.cov import multiway_cluster_cov, _as_int_labels
+    from verimetrics.core.cov import _as_int_labels, multiway_cluster_cov, repair_covariance
 
     y_arr = yy.values.ravel()
 
@@ -685,15 +685,18 @@ def _ols_multiway_cluster_path(
     coef_arr = fitted.params
 
     groups = [_as_int_labels(data.loc[XX.index, c].values) for c in clusters]
-    V = multiway_cluster_cov(X_fit, fitted.resid, groups)
+    # Small-sample factor of reghdfe and fixest, with the fewest clusters G.
+    n_obs, k_cols = X_fit.shape
+    G = min(len(np.unique(g)) for g in groups)
+    factor = (n_obs - 1) / (n_obs - k_cols) * G / (G - 1)
+    V = repair_covariance(factor * multiway_cluster_cov(X_fit, fitted.resid, groups), "ols()")
     se_arr = errors.se_from_vcov(V, "ols()")
     cov_label = "cluster(" + ", ".join(clusters) + ")"
     t_arr = np.where(se_arr > 0, coef_arr / se_arr, np.nan)
-    from scipy.stats import norm as _norm
-    p_arr = 2.0 * (1.0 - _norm.cdf(np.abs(t_arr)))
-    conf_arr = np.column_stack(
-        [coef_arr - 1.96 * se_arr, coef_arr + 1.96 * se_arr]
-    )
+    from scipy.stats import t as _t
+    p_arr = 2.0 * _t.sf(np.abs(t_arr), G - 1)
+    crit = _t.ppf(0.975, G - 1)
+    conf_arr = np.column_stack([coef_arr - crit * se_arr, coef_arr + crit * se_arr])
 
     conf_int = pd.DataFrame(
         {"lower": conf_arr[:, 0], "upper": conf_arr[:, 1]},

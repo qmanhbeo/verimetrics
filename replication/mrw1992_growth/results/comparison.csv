@@ -1,0 +1,274 @@
+table,row,column,statistic,published,verimetrics,status
+Table I: textbook Solow model,Constant,1,coefficient,5.48,5.429883,DIFFERENT
+Table I: textbook Solow model,Constant,1,standard error,1.59,1.583890,DIFFERENT
+Table I: textbook Solow model,Constant,2,coefficient,5.36,5.345865,DIFFERENT
+Table I: textbook Solow model,Constant,2,standard error,1.55,1.543076,DIFFERENT
+Table I: textbook Solow model,Constant,3,coefficient,7.97,8.020607,DIFFERENT
+Table I: textbook Solow model,Constant,3,standard error,2.48,2.517889,DIFFERENT
+Table I: textbook Solow model,ln(I/GDP),1,coefficient,1.42,1.424014,match
+Table I: textbook Solow model,ln(I/GDP),1,standard error,0.14,0.143106,match
+Table I: textbook Solow model,ln(I/GDP),2,coefficient,1.31,1.317553,DIFFERENT
+Table I: textbook Solow model,ln(I/GDP),2,standard error,0.17,0.170943,match
+Table I: textbook Solow model,ln(I/GDP),3,coefficient,0.50,0.499890,match
+Table I: textbook Solow model,ln(I/GDP),3,standard error,0.43,0.433896,match
+Table I: textbook Solow model,ln(n+g+d),1,coefficient,-1.97,-1.989774,DIFFERENT
+Table I: textbook Solow model,ln(n+g+d),1,standard error,0.56,0.563362,match
+Table I: textbook Solow model,ln(n+g+d),2,coefficient,-2.01,-2.017199,DIFFERENT
+Table I: textbook Solow model,ln(n+g+d),2,standard error,0.53,0.533866,match
+Table I: textbook Solow model,ln(n+g+d),3,coefficient,-0.76,-0.741921,DIFFERENT
+Table I: textbook Solow model,ln(n+g+d),3,standard error,0.84,0.852195,DIFFERENT
+Table I: textbook Solow model,Adjusted R-squared,1,coefficient,0.59,0.592462,match
+Table I: textbook Solow model,Adjusted R-squared,2,coefficient,0.59,0.587767,match
+Table I: textbook Solow model,Adjusted R-squared,3,coefficient,0.01,0.011813,match
+Table I: textbook Solow model,s.e.e.,1,coefficient,0.69,0.689070,match
+Table I: textbook Solow model,s.e.e.,2,coefficient,0.61,0.610641,match
+Table I: textbook Solow model,s.e.e.,3,coefficient,0.38,0.377396,match
+"Table I, restricted",Constant,1,coefficient,6.87,6.872370,match
+"Table I, restricted",Constant,1,standard error,0.12,0.120579,match
+"Table I, restricted",Constant,2,coefficient,7.10,7.092921,DIFFERENT
+"Table I, restricted",Constant,2,standard error,0.15,0.145614,match
+"Table I, restricted",Constant,3,coefficient,8.62,8.624380,match
+"Table I, restricted",Constant,3,standard error,0.53,0.533288,match
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),1,coefficient,1.48,1.487994,DIFFERENT
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),1,standard error,0.12,0.124683,match
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),2,coefficient,1.43,1.430955,match
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),2,standard error,0.14,0.139123,match
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),3,coefficient,0.56,0.553845,DIFFERENT
+"Table I, restricted",ln(I/GDP) - ln(n+g+d),3,standard error,0.36,0.365297,DIFFERENT
+"Table I, restricted",Adjusted R-squared,1,coefficient,0.59,0.593166,match
+"Table I, restricted",Adjusted R-squared,2,coefficient,0.59,0.586111,match
+"Table I, restricted",Adjusted R-squared,3,coefficient,0.06,0.058241,match
+"Table I, restricted",s.e.e.,1,coefficient,0.69,0.688475,match
+"Table I, restricted",s.e.e.,2,coefficient,0.61,0.611866,match
+"Table I, restricted",s.e.e.,3,coefficient,0.37,0.368423,match
+"Table I, restricted",P-value of the restriction,1,coefficient,0.38,0.363355,DIFFERENT
+"Table I, restricted",P-value of the restriction,2,coefficient,0.26,0.259206,match
+"Table I, restricted",P-value of the restriction,3,coefficient,0.79,0.808591,DIFFERENT
+"Table I, restricted",Implied alpha,1,coefficient,0.60,0.598070,match
+"Table I, restricted",Implied alpha,1,standard error,0.02,0.020142,match
+"Table I, restricted",Implied alpha,2,coefficient,0.59,0.588639,match
+"Table I, restricted",Implied alpha,2,standard error,0.02,0.023542,match
+"Table I, restricted",Implied alpha,3,coefficient,0.36,0.356435,match
+"Table I, restricted",Implied alpha,3,standard error,0.15,0.151297,match
+Table II: augmented Solow model,Constant,1,coefficient,6.89,6.844414,DIFFERENT
+Table II: augmented Solow model,Constant,1,standard error,1.17,1.177446,DIFFERENT
+Table II: augmented Solow model,Constant,2,coefficient,7.81,7.791314,DIFFERENT
+Table II: augmented Solow model,Constant,2,standard error,1.19,1.192424,match
+Table II: augmented Solow model,Constant,3,coefficient,8.63,8.636893,DIFFERENT
+Table II: augmented Solow model,Constant,3,standard error,2.19,2.214267,DIFFERENT
+Table II: augmented Solow model,ln(I/GDP),1,coefficient,0.69,0.696709,DIFFERENT
+Table II: augmented Solow model,ln(I/GDP),1,standard error,0.13,0.132832,match
+Table II: augmented Solow model,ln(I/GDP),2,coefficient,0.70,0.700367,match
+Table II: augmented Solow model,ln(I/GDP),2,standard error,0.15,0.150583,match
+Table II: augmented Solow model,ln(I/GDP),3,coefficient,0.28,0.276134,match
+Table II: augmented Solow model,ln(I/GDP),3,standard error,0.39,0.388924,match
+Table II: augmented Solow model,ln(n+g+d),1,coefficient,-1.73,-1.745247,DIFFERENT
+Table II: augmented Solow model,ln(n+g+d),1,standard error,0.41,0.415938,DIFFERENT
+Table II: augmented Solow model,ln(n+g+d),2,coefficient,-1.50,-1.499780,match
+Table II: augmented Solow model,ln(n+g+d),2,standard error,0.40,0.403216,match
+Table II: augmented Solow model,ln(n+g+d),3,coefficient,-1.07,-1.075506,DIFFERENT
+Table II: augmented Solow model,ln(n+g+d),3,standard error,0.75,0.756005,DIFFERENT
+Table II: augmented Solow model,ln(SCHOOL),1,coefficient,0.66,0.654459,DIFFERENT
+Table II: augmented Solow model,ln(SCHOOL),1,standard error,0.07,0.072707,match
+Table II: augmented Solow model,ln(SCHOOL),2,coefficient,0.73,0.730549,match
+Table II: augmented Solow model,ln(SCHOOL),2,standard error,0.10,0.095229,match
+Table II: augmented Solow model,ln(SCHOOL),3,coefficient,0.76,0.767571,DIFFERENT
+Table II: augmented Solow model,ln(SCHOOL),3,standard error,0.29,0.293298,match
+Table II: augmented Solow model,Adjusted R-squared,1,coefficient,0.78,0.778795,match
+Table II: augmented Solow model,Adjusted R-squared,2,coefficient,0.77,0.771425,match
+Table II: augmented Solow model,Adjusted R-squared,3,coefficient,0.24,0.244411,match
+Table II: augmented Solow model,s.e.e.,1,coefficient,0.51,0.507664,match
+Table II: augmented Solow model,s.e.e.,2,coefficient,0.45,0.454704,match
+Table II: augmented Solow model,s.e.e.,3,coefficient,0.33,0.330005,match
+"Table II, restricted",Constant,1,coefficient,7.86,7.853086,DIFFERENT
+"Table II, restricted",Constant,1,standard error,0.14,0.140029,match
+"Table II, restricted",Constant,2,coefficient,7.97,7.966237,match
+"Table II, restricted",Constant,2,standard error,0.15,0.154438,match
+"Table II, restricted",Constant,3,coefficient,8.71,8.716346,DIFFERENT
+"Table II, restricted",Constant,3,standard error,0.47,0.466197,match
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),1,coefficient,0.73,0.738285,DIFFERENT
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),1,standard error,0.12,0.123617,match
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),2,coefficient,0.71,0.709078,match
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),2,standard error,0.14,0.137653,match
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),3,coefficient,0.29,0.282870,DIFFERENT
+"Table II, restricted",ln(I/GDP) - ln(n+g+d),3,standard error,0.33,0.333885,match
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),1,coefficient,0.67,0.657079,DIFFERENT
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),1,standard error,0.07,0.072546,match
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),2,coefficient,0.74,0.733038,DIFFERENT
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),2,standard error,0.09,0.093093,match
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),3,coefficient,0.76,0.768571,DIFFERENT
+"Table II, restricted",ln(SCHOOL) - ln(n+g+d),3,standard error,0.28,0.284253,match
+"Table II, restricted",Adjusted R-squared,1,coefficient,0.78,0.779390,match
+"Table II, restricted",Adjusted R-squared,2,coefficient,0.77,0.774531,match
+"Table II, restricted",Adjusted R-squared,3,coefficient,0.28,0.284125,match
+"Table II, restricted",s.e.e.,1,coefficient,0.51,0.506981,match
+"Table II, restricted",s.e.e.,2,coefficient,0.45,0.451605,match
+"Table II, restricted",s.e.e.,3,coefficient,0.32,0.321215,match
+"Table II, restricted",P-value of the restriction,1,coefficient,0.41,0.390443,DIFFERENT
+"Table II, restricted",P-value of the restriction,2,coefficient,0.89,0.882795,DIFFERENT
+"Table II, restricted",P-value of the restriction,3,coefficient,0.97,0.971087,match
+"Table II, restricted",Implied alpha,1,coefficient,0.31,0.308214,match
+"Table II, restricted",Implied alpha,1,standard error,0.04,0.042520,match
+"Table II, restricted",Implied alpha,2,coefficient,0.29,0.290354,match
+"Table II, restricted",Implied alpha,2,standard error,0.05,0.048085,match
+"Table II, restricted",Implied alpha,3,coefficient,0.14,0.137889,match
+"Table II, restricted",Implied alpha,3,standard error,0.15,0.147182,match
+"Table II, restricted",Implied beta,1,coefficient,0.28,0.274313,DIFFERENT
+"Table II, restricted",Implied beta,1,standard error,0.03,0.033168,match
+"Table II, restricted",Implied beta,2,coefficient,0.30,0.300165,match
+"Table II, restricted",Implied beta,2,standard error,0.04,0.039989,match
+"Table II, restricted",Implied beta,3,coefficient,0.37,0.374649,match
+"Table II, restricted",Implied beta,3,standard error,0.12,0.119993,match
+Table III: unconditional convergence,Constant,1,coefficient,-0.266,-0.266578,DIFFERENT
+Table III: unconditional convergence,Constant,1,standard error,0.380,0.379605,match
+Table III: unconditional convergence,Constant,2,coefficient,0.587,0.587524,DIFFERENT
+Table III: unconditional convergence,Constant,2,standard error,0.433,0.432926,match
+Table III: unconditional convergence,Constant,3,coefficient,3.69,3.686287,match
+Table III: unconditional convergence,Constant,3,standard error,0.68,0.684903,match
+Table III: unconditional convergence,ln(Y60),1,coefficient,0.0943,0.094311,match
+Table III: unconditional convergence,ln(Y60),1,standard error,0.0496,0.049617,match
+Table III: unconditional convergence,ln(Y60),2,coefficient,-0.00423,-0.004235,DIFFERENT
+Table III: unconditional convergence,ln(Y60),2,standard error,0.05484,0.054835,match
+Table III: unconditional convergence,ln(Y60),3,coefficient,-0.341,-0.341096,match
+Table III: unconditional convergence,ln(Y60),3,standard error,0.079,0.078523,match
+Table III: unconditional convergence,Adjusted R-squared,1,coefficient,0.03,0.026231,match
+Table III: unconditional convergence,Adjusted R-squared,2,coefficient,-0.01,-0.013616,match
+Table III: unconditional convergence,Adjusted R-squared,3,coefficient,0.46,0.459727,match
+Table III: unconditional convergence,s.e.e.,1,coefficient,0.44,0.440499,match
+Table III: unconditional convergence,s.e.e.,2,coefficient,0.41,0.407669,match
+Table III: unconditional convergence,s.e.e.,3,coefficient,0.18,0.182968,match
+Table III: unconditional convergence,Implied lambda,1,coefficient,-0.00360,-0.003605,match
+Table III: unconditional convergence,Implied lambda,1,standard error,0.00219,0.001814,DIFFERENT
+Table III: unconditional convergence,Implied lambda,2,coefficient,0.00017,0.000170,match
+Table III: unconditional convergence,Implied lambda,2,standard error,0.00218,0.002203,DIFFERENT
+Table III: unconditional convergence,Implied lambda,3,coefficient,0.0167,0.016687,match
+Table III: unconditional convergence,Implied lambda,3,standard error,0.0023,0.004767,DIFFERENT
+Table IV: conditional convergence,Constant,1,coefficient,1.93,1.919380,DIFFERENT
+Table IV: conditional convergence,Constant,1,standard error,0.83,0.833672,match
+Table IV: conditional convergence,Constant,2,coefficient,2.23,2.249678,DIFFERENT
+Table IV: conditional convergence,Constant,2,standard error,0.86,0.854722,DIFFERENT
+Table IV: conditional convergence,Constant,3,coefficient,2.19,2.140361,DIFFERENT
+Table IV: conditional convergence,Constant,3,standard error,1.17,1.180684,DIFFERENT
+Table IV: conditional convergence,ln(Y60),1,coefficient,-0.141,-0.140901,match
+Table IV: conditional convergence,ln(Y60),1,standard error,0.052,0.052018,match
+Table IV: conditional convergence,ln(Y60),2,coefficient,-0.228,-0.227830,match
+Table IV: conditional convergence,ln(Y60),2,standard error,0.057,0.057251,match
+Table IV: conditional convergence,ln(Y60),3,coefficient,-0.351,-0.349911,DIFFERENT
+Table IV: conditional convergence,ln(Y60),3,standard error,0.066,0.065743,match
+Table IV: conditional convergence,ln(I/GDP),1,coefficient,0.647,0.647238,match
+Table IV: conditional convergence,ln(I/GDP),1,standard error,0.087,0.086700,match
+Table IV: conditional convergence,ln(I/GDP),2,coefficient,0.644,0.645866,DIFFERENT
+Table IV: conditional convergence,ln(I/GDP),2,standard error,0.104,0.103918,match
+Table IV: conditional convergence,ln(I/GDP),3,coefficient,0.392,0.390100,DIFFERENT
+Table IV: conditional convergence,ln(I/GDP),3,standard error,0.176,0.176121,match
+Table IV: conditional convergence,ln(n+g+d),1,coefficient,-0.299,-0.302346,DIFFERENT
+Table IV: conditional convergence,ln(n+g+d),1,standard error,0.304,0.304383,match
+Table IV: conditional convergence,ln(n+g+d),2,coefficient,-0.464,-0.457456,DIFFERENT
+Table IV: conditional convergence,ln(n+g+d),2,standard error,0.307,0.307427,match
+Table IV: conditional convergence,ln(n+g+d),3,coefficient,-0.753,-0.766244,DIFFERENT
+Table IV: conditional convergence,ln(n+g+d),3,standard error,0.341,0.345232,DIFFERENT
+Table IV: conditional convergence,Adjusted R-squared,1,coefficient,0.38,0.382779,match
+Table IV: conditional convergence,Adjusted R-squared,2,coefficient,0.35,0.352575,match
+Table IV: conditional convergence,Adjusted R-squared,3,coefficient,0.62,0.622792,match
+Table IV: conditional convergence,s.e.e.,1,coefficient,0.35,0.350701,match
+Table IV: conditional convergence,s.e.e.,2,coefficient,0.33,0.325811,match
+Table IV: conditional convergence,s.e.e.,3,coefficient,0.15,0.152883,match
+Table IV: conditional convergence,Implied lambda,1,coefficient,0.00606,0.006075,DIFFERENT
+Table IV: conditional convergence,Implied lambda,1,standard error,0.00182,0.002422,DIFFERENT
+Table IV: conditional convergence,Implied lambda,2,coefficient,0.0104,0.010342,DIFFERENT
+Table IV: conditional convergence,Implied lambda,2,standard error,0.0019,0.002966,DIFFERENT
+Table IV: conditional convergence,Implied lambda,3,coefficient,0.0173,0.017226,DIFFERENT
+Table IV: conditional convergence,Implied lambda,3,standard error,0.0019,0.004045,DIFFERENT
+"Table V: conditional convergence, with human capital",Constant,1,coefficient,3.04,3.021522,DIFFERENT
+"Table V: conditional convergence, with human capital",Constant,1,standard error,0.83,0.827476,match
+"Table V: conditional convergence, with human capital",Constant,2,coefficient,3.69,3.708999,DIFFERENT
+"Table V: conditional convergence, with human capital",Constant,2,standard error,0.91,0.908784,match
+"Table V: conditional convergence, with human capital",Constant,3,coefficient,2.81,2.755357,DIFFERENT
+"Table V: conditional convergence, with human capital",Constant,3,standard error,1.19,1.201018,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(Y60),1,coefficient,-0.289,-0.288374,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(Y60),1,standard error,0.062,0.061582,match
+"Table V: conditional convergence, with human capital",ln(Y60),2,coefficient,-0.366,-0.365993,match
+"Table V: conditional convergence, with human capital",ln(Y60),2,standard error,0.067,0.067434,match
+"Table V: conditional convergence, with human capital",ln(Y60),3,coefficient,-0.398,-0.397690,match
+"Table V: conditional convergence, with human capital",ln(Y60),3,standard error,0.070,0.070161,match
+"Table V: conditional convergence, with human capital",ln(I/GDP),1,coefficient,0.524,0.523737,match
+"Table V: conditional convergence, with human capital",ln(I/GDP),1,standard error,0.087,0.086865,match
+"Table V: conditional convergence, with human capital",ln(I/GDP),2,coefficient,0.538,0.537563,match
+"Table V: conditional convergence, with human capital",ln(I/GDP),2,standard error,0.102,0.102293,match
+"Table V: conditional convergence, with human capital",ln(I/GDP),3,coefficient,0.335,0.331793,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(I/GDP),3,standard error,0.174,0.173384,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(n+g+d),1,coefficient,-0.505,-0.505657,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(n+g+d),1,standard error,0.288,0.288608,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(n+g+d),2,coefficient,-0.551,-0.544986,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(n+g+d),2,standard error,0.288,0.288428,match
+"Table V: conditional convergence, with human capital",ln(n+g+d),3,coefficient,-0.844,-0.863414,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(n+g+d),3,standard error,0.334,0.337699,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),1,coefficient,0.233,0.231117,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),1,standard error,0.060,0.059461,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),2,coefficient,0.271,0.270455,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),2,standard error,0.081,0.080373,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),3,coefficient,0.223,0.227699,DIFFERENT
+"Table V: conditional convergence, with human capital",ln(SCHOOL),3,standard error,0.144,0.145008,DIFFERENT
+"Table V: conditional convergence, with human capital",Adjusted R-squared,1,coefficient,0.46,0.463324,match
+"Table V: conditional convergence, with human capital",Adjusted R-squared,2,coefficient,0.43,0.434760,match
+"Table V: conditional convergence, with human capital",Adjusted R-squared,3,coefficient,0.65,0.651194,match
+"Table V: conditional convergence, with human capital",s.e.e.,1,coefficient,0.33,0.327019,match
+"Table V: conditional convergence, with human capital",s.e.e.,2,coefficient,0.30,0.304430,match
+"Table V: conditional convergence, with human capital",s.e.e.,3,coefficient,0.15,0.147014,match
+"Table V: conditional convergence, with human capital",Implied lambda,1,coefficient,0.0137,0.013608,DIFFERENT
+"Table V: conditional convergence, with human capital",Implied lambda,1,standard error,0.0019,0.003461,DIFFERENT
+"Table V: conditional convergence, with human capital",Implied lambda,2,coefficient,0.0182,0.018228,match
+"Table V: conditional convergence, with human capital",Implied lambda,2,standard error,0.0020,0.004254,DIFFERENT
+"Table V: conditional convergence, with human capital",Implied lambda,3,coefficient,0.0203,0.020279,match
+"Table V: conditional convergence, with human capital",Implied lambda,3,standard error,0.0020,0.004659,DIFFERENT
+"Table VI: Table V, restricted",Constant,1,coefficient,2.46,2.456912,match
+"Table VI: Table V, restricted",Constant,1,standard error,0.48,0.472970,DIFFERENT
+"Table VI: Table V, restricted",Constant,2,coefficient,3.09,3.090327,match
+"Table VI: Table V, restricted",Constant,2,standard error,0.53,0.529744,match
+"Table VI: Table V, restricted",Constant,3,coefficient,3.55,3.553686,match
+"Table VI: Table V, restricted",Constant,3,standard error,0.63,0.633629,match
+"Table VI: Table V, restricted",ln(Y60),1,coefficient,-0.299,-0.297901,DIFFERENT
+"Table VI: Table V, restricted",ln(Y60),1,standard error,0.061,0.060410,DIFFERENT
+"Table VI: Table V, restricted",ln(Y60),2,coefficient,-0.372,-0.372360,match
+"Table VI: Table V, restricted",ln(Y60),2,standard error,0.067,0.066866,match
+"Table VI: Table V, restricted",ln(Y60),3,coefficient,-0.402,-0.402208,match
+"Table VI: Table V, restricted",ln(Y60),3,standard error,0.069,0.069178,match
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),1,coefficient,0.500,0.500670,DIFFERENT
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),1,standard error,0.082,0.082190,match
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),2,coefficient,0.506,0.506349,match
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),2,standard error,0.095,0.095084,match
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),3,coefficient,0.396,0.395323,DIFFERENT
+"Table VI: Table V, restricted",ln(I/GDP) - ln(n+g+d),3,standard error,0.152,0.151740,match
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),1,coefficient,0.238,0.235186,DIFFERENT
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),1,standard error,0.060,0.059163,DIFFERENT
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),2,coefficient,0.266,0.265688,match
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),2,standard error,0.080,0.080004,match
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),3,coefficient,0.236,0.241248,DIFFERENT
+"Table VI: Table V, restricted",ln(SCHOOL) - ln(n+g+d),3,standard error,0.141,0.142441,DIFFERENT
+"Table VI: Table V, restricted",Adjusted R-squared,1,coefficient,0.46,0.465079,DIFFERENT
+"Table VI: Table V, restricted",Adjusted R-squared,2,coefficient,0.44,0.437120,match
+"Table VI: Table V, restricted",Adjusted R-squared,3,coefficient,0.66,0.658608,match
+"Table VI: Table V, restricted",s.e.e.,1,coefficient,0.33,0.326484,match
+"Table VI: Table V, restricted",s.e.e.,2,coefficient,0.30,0.303794,match
+"Table VI: Table V, restricted",s.e.e.,3,coefficient,0.15,0.145444,match
+"Table VI: Table V, restricted",P-value of the restriction,1,coefficient,0.40,0.407419,DIFFERENT
+"Table VI: Table V, restricted",P-value of the restriction,2,coefficient,0.42,0.404470,DIFFERENT
+"Table VI: Table V, restricted",P-value of the restriction,3,coefficient,0.47,0.442821,DIFFERENT
+"Table VI: Table V, restricted",Implied lambda,1,coefficient,0.0162,0.014147,DIFFERENT
+"Table VI: Table V, restricted",Implied lambda,1,standard error,0.0019,0.003442,DIFFERENT
+"Table VI: Table V, restricted",Implied lambda,2,coefficient,0.0186,0.018632,match
+"Table VI: Table V, restricted",Implied lambda,2,standard error,0.0019,0.004261,DIFFERENT
+"Table VI: Table V, restricted",Implied lambda,3,coefficient,0.0206,0.020581,match
+"Table VI: Table V, restricted",Implied lambda,3,standard error,0.0020,0.004629,DIFFERENT
+"Table VI: Table V, restricted",Implied alpha,1,coefficient,0.48,0.484321,match
+"Table VI: Table V, restricted",Implied alpha,1,standard error,0.07,0.066729,match
+"Table VI: Table V, restricted",Implied alpha,2,coefficient,0.44,0.442459,match
+"Table VI: Table V, restricted",Implied alpha,2,standard error,0.07,0.072610,match
+"Table VI: Table V, restricted",Implied alpha,3,coefficient,0.38,0.380565,match
+"Table VI: Table V, restricted",Implied alpha,3,standard error,0.13,0.126405,match
+"Table VI: Table V, restricted",Implied beta,1,coefficient,0.23,0.227506,match
+"Table VI: Table V, restricted",Implied beta,1,standard error,0.05,0.049314,match
+"Table VI: Table V, restricted",Implied beta,2,coefficient,0.23,0.232164,match
+"Table VI: Table V, restricted",Implied beta,2,standard error,0.06,0.058384,match
+"Table VI: Table V, restricted",Implied beta,3,coefficient,0.23,0.232242,match
+"Table VI: Table V, restricted",Implied beta,3,standard error,0.11,0.114808,match
