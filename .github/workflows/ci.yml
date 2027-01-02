@@ -27,7 +27,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -e ".[dev,lint,plot]"
+          pip install -e ".[dev,lint,plot,docx]"
 
       - name: Cache mypy incremental results
         uses: actions/cache@v4

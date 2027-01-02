@@ -79,8 +79,8 @@ def _finite(v: Any) -> bool:
 
 class RegressionTable:
     """A formatted regression table.  ``str(table)`` gives plain text; use
-    :meth:`to_frame`, :meth:`to_markdown`, :meth:`to_latex` or
-    :meth:`to_html` for other formats."""
+    :meth:`to_frame`, :meth:`to_markdown`, :meth:`to_latex`, :meth:`to_html`
+    or :meth:`to_docx` (Word) for other formats."""
 
     def __init__(
         self,
@@ -212,6 +212,100 @@ class RegressionTable:
                   "</table>"]
         return "\n".join(parts)
 
+    def to_docx(self, path: Any, caption: str = "") -> None:
+        """Write the table to a Word file, in the same layout as :meth:`to_latex`.
+
+        Needs the optional dependency python-docx
+        (``pip install verimetrics[docx]``).  Rules above and below the header
+        and the summary block, as in a ``booktabs`` table; stars follow the
+        estimate, standard errors sit in parentheses underneath.  The file is
+        byte-for-byte the same each time for the same table, so it can be kept
+        under version control.
+        """
+        try:
+            import docx
+            from docx.enum.table import WD_TABLE_ALIGNMENT
+            from docx.enum.text import WD_ALIGN_PARAGRAPH
+            from docx.oxml import OxmlElement
+            from docx.oxml.ns import qn
+            from docx.shared import Pt
+        except ImportError as e:  # pragma: no cover - exercised without the extra
+            raise ImportError(
+                "to_docx() needs python-docx: pip install verimetrics[docx]"
+            ) from e
+        import datetime as _dt
+        import io
+        import zipfile
+
+        def border(cell: Any, edge: str, size: int) -> None:
+            tc_pr = cell._tc.get_or_add_tcPr()
+            borders = tc_pr.find(qn("w:tcBorders"))
+            if borders is None:
+                borders = OxmlElement("w:tcBorders")
+                tc_pr.append(borders)
+            el = OxmlElement(f"w:{edge}")
+            el.set(qn("w:val"), "single")
+            el.set(qn("w:sz"), str(size))
+            el.set(qn("w:space"), "0")
+            el.set(qn("w:color"), "000000")
+            borders.append(el)
+
+        document = docx.Document()
+        fixed = _dt.datetime(2000, 1, 1)
+        document.core_properties.created = fixed
+        document.core_properties.modified = fixed
+        document.core_properties.last_printed = fixed
+        document.core_properties.revision = 1
+        style = document.styles["Normal"]
+        style.font.size = Pt(10)
+        if caption:
+            document.add_paragraph(caption)
+
+        body = self._body()
+        stats = [[label, *vals] for label, vals in self.stat_rows]
+        rows = [["", *self.names], *body, *stats]
+        table = document.add_table(rows=len(rows), cols=len(self.names) + 1)
+        table.alignment = WD_TABLE_ALIGNMENT.CENTER
+        for i, row in enumerate(rows):
+            for j, text in enumerate(row):
+                cell = table.cell(i, j)
+                cell.text = text
+                par = cell.paragraphs[0]
+                par.alignment = (
+                    WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER)
+                par.paragraph_format.space_before = Pt(1)
+                par.paragraph_format.space_after = Pt(1)
+                par.paragraph_format.line_spacing = 1.0
+        last = len(rows) - 1
+        first_stat = 1 + len(body)
+        for j in range(len(self.names) + 1):
+            border(table.cell(0, 0 if j == 0 else j), "top", 12)
+            border(table.cell(0, j), "bottom", 6)
+            if stats:
+                border(table.cell(first_stat, j), "top", 6)
+            border(table.cell(last, j), "bottom", 12)
+        note = document.add_paragraph(self.note)
+        note.runs[0].font.size = Pt(8)
+
+        buffer = io.BytesIO()
+        document.save(buffer)
+        # Rewrite the archive with a fixed timestamp on every member, so the
+        # same table always gives the same bytes.
+        out = io.BytesIO()
+        with zipfile.ZipFile(buffer) as src, \
+                zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
+            for info in src.infolist():
+                member = zipfile.ZipInfo(info.filename, date_time=(1980, 1, 1, 0, 0, 0))
+                member.compress_type = zipfile.ZIP_DEFLATED
+                member.external_attr = 0o644 << 16
+                dst.writestr(member, src.read(info.filename))
+        data = out.getvalue()
+        if hasattr(path, "write"):
+            path.write(data)
+        else:
+            with open(path, "wb") as fh:
+                fh.write(data)
+
 
 def etable(
     results: Any,
@@ -251,7 +345,8 @@ def etable(
     -------
     RegressionTable
         ``print()`` it, or call ``.to_latex()``, ``.to_markdown()``,
-        ``.to_html()`` or ``.to_frame()``.
+        ``.to_html()``, ``.to_frame()`` or ``.to_docx(path)`` (Word; needs
+        ``pip install verimetrics[docx]``).
 
     Examples
     --------
