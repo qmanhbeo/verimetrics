@@ -74,3 +74,24 @@ def test_latex_without_summary_rows_has_one_closing_rule(fits):
     tex = vm.etable(list(fits), stats=()).to_latex()
     assert "\\midrule\n\\bottomrule" not in tex
     assert tex.count("\\midrule") == 1
+
+
+def test_docx_matches_the_table_and_is_reproducible(fits, tmp_path):
+    """to_docx(): the Word table holds the same cells as to_frame(), in the
+    same order, with the note under it; the same table gives the same bytes."""
+    docx = pytest.importorskip("docx")
+    t = vm.etable(list(fits), drop=["Intercept"], labels={"educ": "Schooling"})
+    path = tmp_path / "t.docx"
+    t.to_docx(path, caption="Wages")
+    doc = docx.Document(str(path))
+    assert doc.paragraphs[0].text == "Wages"
+    assert doc.paragraphs[-1].text == t.note
+    table = doc.tables[0]
+    got = [[c.text for c in row.cells] for row in table.rows]
+    frame = t.to_frame()
+    want = [["", *frame.columns]] + [[idx, *vals] for idx, vals in
+                                     zip(frame.index, frame.to_numpy().tolist())]
+    assert got == want
+    again = tmp_path / "again.docx"
+    t.to_docx(again, caption="Wages")
+    assert path.read_bytes() == again.read_bytes()
