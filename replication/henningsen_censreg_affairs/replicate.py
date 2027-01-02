@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr"]
+# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the tobit estimates of Fair's affairs model in the censReg vignette.
 
@@ -105,6 +105,13 @@ def estimates(fit):
     return coef, se
 
 
+
+def save_table(table, path, caption, label):
+    """Write a vm.etable table as LaTeX (path) and as Word (same name, .docx)."""
+    path.write_text(table.to_latex(caption=caption, label=label) + "\n", encoding="utf-8")
+    table.to_docx(path.with_suffix(".docx"), caption=caption)
+
+
 def main():
     df = load_data()
     df["minus_affairs"] = -df["affairs"]
@@ -165,9 +172,7 @@ def manuscript_table(est, minus, results):
     table = vm.etable({"Affairs, left-censored": est, "Minus affairs, right-censored": minus},
                       digits=3, stats=("nobs", "ll", "vcov"),
                       labels={"Intercept": "(Intercept)"})
-    (results / "tobit.tex").write_text(
-        table.to_latex(caption="Tobit models of the number of extramarital affairs",
-                       label="tab:affairs") + "\n", encoding="utf-8")
+    save_table(table, results / "tobit.tex", "Tobit models of the number of extramarital affairs", "tab:affairs")
 
 
 if __name__ == "__main__":
