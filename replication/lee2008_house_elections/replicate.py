@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
+# dependencies = ["verimetrics>=2.3.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate Lee (2008) and Imbens-Kalyanaraman's RD estimates on his data, with verimetrics.
 

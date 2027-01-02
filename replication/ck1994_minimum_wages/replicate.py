@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "scipy", "python-docx"]
+# dependencies = ["verimetrics>=2.3.0,<3", "pyreadr", "scipy", "python-docx"]
 # ///
 """Replicate Tables 3 and 4 of Card & Krueger (1994) with verimetrics.
 

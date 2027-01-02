@@ -30,7 +30,7 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install "verimetrics[docx]>2.2.0"
+pip install "verimetrics[docx]>=2.3.0"
 python replicate.py
 ```
 

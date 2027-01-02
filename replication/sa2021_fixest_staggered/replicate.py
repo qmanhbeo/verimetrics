@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["verimetrics>2.2.0,<3", "pyreadr", "python-docx"]
+# dependencies = ["verimetrics>=2.3.0,<3", "pyreadr", "python-docx"]
 # ///
 """Replicate the Sun & Abraham (2021) example in fixest's walkthrough.
 

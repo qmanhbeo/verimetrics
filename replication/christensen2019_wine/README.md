@@ -30,12 +30,11 @@ uv run replicate.py
 Or with pip:
 
 ```bash
-pip install "verimetrics[docx]" pyreadr
+pip install "verimetrics[docx]>=2.3.0" pyreadr
 python replicate.py
 ```
 
-It needs the `ologit()` fix made alongside this replication, so a verimetrics
-release after 2.2.0. It downloads 1 KB and takes a few seconds.
+It needs the `ologit()` fix made alongside this replication, so verimetrics 2.3.0 or later. It downloads 1 KB and takes a few seconds.
 
 ## How close is it?
 
