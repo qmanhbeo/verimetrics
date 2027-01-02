@@ -1,0 +1,373 @@
+table,row,column,statistic,published,verimetrics,status
+Table 2: Freedom House democracy,"Democracy, lagged",1,coefficient,0.706,0.706370,match
+Table 2: Freedom House democracy,"Democracy, lagged",1,standard error,0.035,0.035452,match
+Table 2: Freedom House democracy,"Democracy, lagged",2,coefficient,0.379,0.378628,match
+Table 2: Freedom House democracy,"Democracy, lagged",2,standard error,0.051,0.050931,match
+Table 2: Freedom House democracy,"Democracy, lagged",3,coefficient,0.469,0.468659,match
+Table 2: Freedom House democracy,"Democracy, lagged",3,standard error,0.100,0.099529,match
+Table 2: Freedom House democracy,"Democracy, lagged",4,coefficient,0.489,0.488829,match
+Table 2: Freedom House democracy,"Democracy, lagged",4,standard error,0.085,0.085047,match
+Table 2: Freedom House democracy,"Democracy, lagged",7,coefficient,-0.025,-0.024938,match
+Table 2: Freedom House democracy,"Democracy, lagged",7,standard error,0.088,0.088012,match
+Table 2: Freedom House democracy,"Democracy, lagged",8,coefficient,0.226,0.226454,match
+Table 2: Freedom House democracy,"Democracy, lagged",8,standard error,0.123,0.122713,match
+Table 2: Freedom House democracy,"Democracy, lagged",9,coefficient,-0.581,-0.581486,match
+Table 2: Freedom House democracy,"Democracy, lagged",9,standard error,0.198,0.198288,match
+Table 2: Freedom House democracy,"P-value, democracy lags",6,coefficient,0.00,0.000000,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",1,coefficient,0.072,0.072318,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",1,standard error,0.010,0.009923,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",2,coefficient,0.010,0.010415,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",2,standard error,0.035,0.034548,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",3,coefficient,-0.104,-0.103579,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",3,standard error,0.107,0.107418,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",4,coefficient,-0.129,-0.129114,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",4,standard error,0.076,0.075860,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",5,coefficient,0.054,0.053588,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",5,standard error,0.046,0.046219,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",7,coefficient,0.053,0.053454,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",7,standard error,0.066,0.066446,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",8,coefficient,-0.318,-0.318041,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",8,standard error,0.180,0.179511,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",9,coefficient,-0.030,-0.030121,match
+Table 2: Freedom House democracy,"Log GDP per capita, lagged",9,standard error,0.156,0.156212,match
+Table 2: Freedom House democracy,"P-value, income lags",6,coefficient,0.33,0.328843,match
+Table 2: Freedom House democracy,Observations,1,coefficient,945,945.000000,match
+Table 2: Freedom House democracy,Observations,2,coefficient,945,945.000000,match
+Table 2: Freedom House democracy,Observations,3,coefficient,838,838.000000,match
+Table 2: Freedom House democracy,Observations,4,coefficient,838,838.000000,match
+Table 2: Freedom House democracy,Observations,5,coefficient,958,958.000000,match
+Table 2: Freedom House democracy,Observations,6,coefficient,2895,2895.000000,match
+Table 2: Freedom House democracy,Observations,7,coefficient,457,457.000000,match
+Table 2: Freedom House democracy,Observations,8,coefficient,338,338.000000,match
+Table 2: Freedom House democracy,Observations,9,coefficient,192,192.000000,match
+Table 2: Freedom House democracy,Countries,1,coefficient,150,150.000000,match
+Table 2: Freedom House democracy,Countries,2,coefficient,150,150.000000,match
+Table 2: Freedom House democracy,Countries,3,coefficient,127,127.000000,match
+Table 2: Freedom House democracy,Countries,4,coefficient,127,127.000000,match
+Table 2: Freedom House democracy,Countries,5,coefficient,150,150.000000,match
+Table 2: Freedom House democracy,Countries,6,coefficient,148,148.000000,match
+Table 2: Freedom House democracy,Countries,7,coefficient,127,127.000000,match
+Table 2: Freedom House democracy,Countries,8,coefficient,118,118.000000,match
+Table 2: Freedom House democracy,Countries,9,coefficient,118,118.000000,match
+Table 2: Freedom House democracy,R-squared,1,coefficient,0.73,0.725149,match
+Table 2: Freedom House democracy,R-squared,2,coefficient,0.80,0.795897,match
+Table 2: Freedom House democracy,R-squared,5,coefficient,0.76,0.761149,match
+Table 2: Freedom House democracy,R-squared,6,coefficient,0.93,0.930761,match
+Table 2: Freedom House democracy,R-squared,7,coefficient,0.77,0.766656,match
+Table 2: Freedom House democracy,R-squared,9,coefficient,0.89,0.894553,match
+Table 3: Polity democracy,"Democracy, lagged",1,coefficient,0.749,0.748899,match
+Table 3: Polity democracy,"Democracy, lagged",1,standard error,0.034,0.034488,match
+Table 3: Polity democracy,"Democracy, lagged",2,coefficient,0.449,0.448607,match
+Table 3: Polity democracy,"Democracy, lagged",2,standard error,0.063,0.063202,match
+Table 3: Polity democracy,"Democracy, lagged",3,coefficient,0.582,0.581789,match
+Table 3: Polity democracy,"Democracy, lagged",3,standard error,0.127,0.127251,match
+Table 3: Polity democracy,"Democracy, lagged",4,coefficient,0.590,0.589791,match
+Table 3: Polity democracy,"Democracy, lagged",4,standard error,0.106,0.106176,match
+Table 3: Polity democracy,"Democracy, lagged",7,coefficient,0.060,0.059873,match
+Table 3: Polity democracy,"Democracy, lagged",7,standard error,0.091,0.091308,match
+Table 3: Polity democracy,"Democracy, lagged",8,coefficient,0.309,0.308816,match
+Table 3: Polity democracy,"Democracy, lagged",8,standard error,0.134,0.133769,match
+Table 3: Polity democracy,"Democracy, lagged",9,coefficient,-0.516,-0.515998,match
+Table 3: Polity democracy,"Democracy, lagged",9,standard error,0.165,0.165199,match
+Table 3: Polity democracy,"P-value, democracy lags",6,coefficient,0.00,0.000000,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",1,coefficient,0.053,0.053035,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",1,standard error,0.010,0.010227,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",2,coefficient,-0.006,-0.005595,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",2,standard error,0.039,0.038788,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",3,coefficient,-0.413,-0.412581,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",3,standard error,0.127,0.162875,DIFFERENT
+Table 3: Polity democracy,"Log GDP per capita, lagged",4,coefficient,-0.351,-0.350564,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",4,standard error,0.127,0.127223,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",5,coefficient,-0.011,-0.011222,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",5,standard error,0.055,0.054637,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",7,coefficient,0.007,0.007405,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",7,standard error,0.070,0.070440,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",8,coefficient,-0.368,-0.368029,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",8,standard error,0.190,0.189780,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",9,coefficient,-0.126,-0.125944,match
+Table 3: Polity democracy,"Log GDP per capita, lagged",9,standard error,0.164,0.163910,match
+Table 3: Polity democracy,"P-value, income lags",6,coefficient,0.53,0.531883,match
+Table 3: Polity democracy,Observations,1,coefficient,854,854.000000,match
+Table 3: Polity democracy,Observations,2,coefficient,854,854.000000,match
+Table 3: Polity democracy,Observations,3,coefficient,747,747.000000,match
+Table 3: Polity democracy,Observations,4,coefficient,747,747.000000,match
+Table 3: Polity democracy,Observations,5,coefficient,880,880.000000,match
+Table 3: Polity democracy,Observations,6,coefficient,3701,3701.000000,match
+Table 3: Polity democracy,Observations,7,coefficient,419,419.000000,match
+Table 3: Polity democracy,Observations,8,coefficient,302,302.000000,match
+Table 3: Polity democracy,Observations,9,coefficient,168,168.000000,match
+Table 3: Polity democracy,Countries,1,coefficient,136,136.000000,match
+Table 3: Polity democracy,Countries,2,coefficient,136,136.000000,match
+Table 3: Polity democracy,Countries,3,coefficient,114,114.000000,match
+Table 3: Polity democracy,Countries,4,coefficient,114,114.000000,match
+Table 3: Polity democracy,Countries,5,coefficient,136,136.000000,match
+Table 3: Polity democracy,Countries,6,coefficient,134,134.000000,match
+Table 3: Polity democracy,Countries,7,coefficient,114,114.000000,match
+Table 3: Polity democracy,Countries,8,coefficient,107,107.000000,match
+Table 3: Polity democracy,Countries,9,coefficient,100,100.000000,match
+Table 3: Polity democracy,R-squared,1,coefficient,0.77,0.772455,match
+Table 3: Polity democracy,R-squared,2,coefficient,0.82,0.819996,match
+Table 3: Polity democracy,R-squared,5,coefficient,0.77,0.774727,match
+Table 3: Polity democracy,R-squared,6,coefficient,0.96,0.958914,match
+Table 3: Polity democracy,R-squared,7,coefficient,0.77,0.769344,match
+Table 3: Polity democracy,R-squared,9,coefficient,0.87,0.867628,match
+"Table 4: robustness, Freedom House","Democracy, lagged",1,coefficient,0.283,0.283478,match
+"Table 4: robustness, Freedom House","Democracy, lagged",1,standard error,0.058,0.057526,match
+"Table 4: robustness, Freedom House","Democracy, lagged",2,coefficient,0.472,0.472060,match
+"Table 4: robustness, Freedom House","Democracy, lagged",2,standard error,0.092,0.092158,match
+"Table 4: robustness, Freedom House","Democracy, lagged",3,coefficient,0.362,0.361972,match
+"Table 4: robustness, Freedom House","Democracy, lagged",3,standard error,0.052,0.051595,match
+"Table 4: robustness, Freedom House","Democracy, lagged",4,coefficient,0.436,0.436454,match
+"Table 4: robustness, Freedom House","Democracy, lagged",4,standard error,0.085,0.085409,match
+"Table 4: robustness, Freedom House","Democracy, lagged",5,coefficient,0.353,0.353333,match
+"Table 4: robustness, Freedom House","Democracy, lagged",5,standard error,0.053,0.052918,match
+"Table 4: robustness, Freedom House","Democracy, lagged",6,coefficient,0.480,0.480282,match
+"Table 4: robustness, Freedom House","Democracy, lagged",6,standard error,0.087,0.087325,match
+"Table 4: robustness, Freedom House","Democracy, lagged",7,coefficient,0.351,0.351172,match
+"Table 4: robustness, Freedom House","Democracy, lagged",7,standard error,0.055,0.055280,match
+"Table 4: robustness, Freedom House","Democracy, lagged",8,coefficient,0.499,0.499100,match
+"Table 4: robustness, Freedom House","Democracy, lagged",8,standard error,0.097,0.096631,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",1,coefficient,-0.031,-0.031254,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",1,standard error,0.049,0.049212,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",2,coefficient,-0.262,-0.262000,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",2,standard error,0.128,0.127857,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",3,coefficient,0.005,0.004857,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",3,standard error,0.035,0.035398,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",4,coefficient,-0.151,-0.151016,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",4,standard error,0.078,0.078492,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",5,coefficient,0.015,0.014810,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",5,standard error,0.041,0.040607,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",6,coefficient,-0.008,-0.007663,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",6,standard error,0.139,0.139188,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",7,coefficient,-0.001,-0.001036,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",7,standard error,0.049,0.048892,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",8,coefficient,-0.121,-0.121346,match
+"Table 4: robustness, Freedom House","Log GDP per capita, lagged",8,standard error,0.182,0.181945,match
+"Table 4: robustness, Freedom House","Log population, lagged",5,coefficient,-0.109,-0.108802,match
+"Table 4: robustness, Freedom House","Log population, lagged",5,standard error,0.100,0.099605,match
+"Table 4: robustness, Freedom House","Log population, lagged",6,coefficient,-0.001,-0.001403,match
+"Table 4: robustness, Freedom House","Log population, lagged",6,standard error,0.113,0.112918,match
+"Table 4: robustness, Freedom House","Log population, lagged",7,coefficient,-0.042,-0.042190,match
+"Table 4: robustness, Freedom House","Log population, lagged",7,standard error,0.108,0.108132,match
+"Table 4: robustness, Freedom House","Log population, lagged",8,coefficient,0.049,0.049448,match
+"Table 4: robustness, Freedom House","Log population, lagged",8,standard error,0.143,0.142851,match
+"Table 4: robustness, Freedom House","Education, lagged",7,coefficient,-0.007,-0.007406,match
+"Table 4: robustness, Freedom House","Education, lagged",7,standard error,0.020,0.019726,match
+"Table 4: robustness, Freedom House","Education, lagged",8,coefficient,-0.020,-0.020035,match
+"Table 4: robustness, Freedom House","Education, lagged",8,standard error,0.026,0.026247,match
+"Table 4: robustness, Freedom House",Observations,1,coefficient,630,630.000000,match
+"Table 4: robustness, Freedom House",Observations,2,coefficient,567,567.000000,match
+"Table 4: robustness, Freedom House",Observations,3,coefficient,908,908.000000,match
+"Table 4: robustness, Freedom House",Observations,4,coefficient,823,823.000000,match
+"Table 4: robustness, Freedom House",Observations,5,coefficient,863,863.000000,match
+"Table 4: robustness, Freedom House",Observations,6,coefficient,731,731.000000,match
+"Table 4: robustness, Freedom House",Observations,7,coefficient,676,676.000000,match
+"Table 4: robustness, Freedom House",Observations,8,coefficient,589,589.000000,match
+"Table 4: robustness, Freedom House",Countries,1,coefficient,90,90.000000,match
+"Table 4: robustness, Freedom House",Countries,2,coefficient,81,81.000000,match
+"Table 4: robustness, Freedom House",Countries,3,coefficient,128,128.000000,match
+"Table 4: robustness, Freedom House",Countries,4,coefficient,124,124.000000,match
+"Table 4: robustness, Freedom House",Countries,5,coefficient,142,142.000000,match
+"Table 4: robustness, Freedom House",Countries,6,coefficient,120,120.000000,match
+"Table 4: robustness, Freedom House",Countries,7,coefficient,95,95.000000,match
+"Table 4: robustness, Freedom House",Countries,8,coefficient,92,92.000000,match
+"Table 4: robustness, Freedom House",R-squared,1,coefficient,0.80,0.798669,match
+"Table 4: robustness, Freedom House",R-squared,3,coefficient,0.79,0.793536,match
+"Table 4: robustness, Freedom House",R-squared,5,coefficient,0.80,0.795455,match
+"Table 4: robustness, Freedom House",R-squared,7,coefficient,0.77,0.766138,match
+Table 5: savings rate as the instrument,"Democracy, lagged",3,coefficient,0.359,0.358891,match
+Table 5: savings rate as the instrument,"Democracy, lagged",3,standard error,0.054,0.053946,match
+Table 5: savings rate as the instrument,"Democracy, lagged",5,coefficient,0.363,0.362910,match
+Table 5: savings rate as the instrument,"Democracy, lagged",5,standard error,0.056,0.056331,match
+Table 5: savings rate as the instrument,"Democracy, lagged",6,coefficient,0.427,0.427195,match
+Table 5: savings rate as the instrument,"Democracy, lagged",6,standard error,0.100,0.100434,match
+Table 5: savings rate as the instrument,"P-value, democracy lags",8,coefficient,0.00,0.000000,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",1,coefficient,0.233,0.233003,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",1,standard error,0.013,0.012733,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",2,coefficient,0.044,0.043576,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",2,standard error,0.051,0.050656,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",3,coefficient,0.009,0.008771,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",3,standard error,0.038,0.037799,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",4,coefficient,-0.035,-0.034781,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",4,standard error,0.094,0.094268,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",5,coefficient,-0.020,-0.020493,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",5,standard error,0.081,0.081364,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",6,coefficient,-0.228,-0.228352,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",6,standard error,0.102,0.102011,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",7,coefficient,-0.036,-0.035728,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",7,standard error,0.191,0.190954,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",8,coefficient,-0.074,-0.074134,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",8,standard error,0.113,0.113157,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",9,coefficient,0.016,0.015646,match
+Table 5: savings rate as the instrument,"Log GDP per capita, lagged",9,standard error,0.095,0.095064,match
+Table 5: savings rate as the instrument,"Labor share, lagged",7,coefficient,0.250,0.250453,match
+Table 5: savings rate as the instrument,"Labor share, lagged",7,standard error,0.199,0.198796,match
+Table 5: savings rate as the instrument,First stage: democracy,5,coefficient,0.144,0.143752,match
+Table 5: savings rate as the instrument,First stage: democracy,5,standard error,0.066,0.065904,match
+Table 5: savings rate as the instrument,"First stage: p-value, democracy lags",8,coefficient,0.24,0.243675,match
+Table 5: savings rate as the instrument,First stage: labor share,7,coefficient,0.329,0.329250,match
+Table 5: savings rate as the instrument,First stage: labor share,7,standard error,0.187,0.186619,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",4,coefficient,1.356,1.356426,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",4,standard error,0.277,0.276918,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",5,coefficient,1.343,1.342512,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",5,standard error,0.270,0.270237,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",7,coefficient,1.202,1.202352,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",7,standard error,0.315,0.315299,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",8,coefficient,1.173,1.172879,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",8,standard error,0.254,0.253977,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",9,coefficient,1.022,1.021981,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-2",9,standard error,0.218,0.218498,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-3",9,coefficient,0.720,0.720171,match
+Table 5: savings rate as the instrument,"First stage: savings rate, t-3",9,standard error,0.182,0.182211,match
+Table 5: savings rate as the instrument,Observations,1,coefficient,900,900.000000,match
+Table 5: savings rate as the instrument,Observations,2,coefficient,900,900.000000,match
+Table 5: savings rate as the instrument,Observations,3,coefficient,891,891.000000,match
+Table 5: savings rate as the instrument,Observations,4,coefficient,900,900.000000,match
+Table 5: savings rate as the instrument,Observations,5,coefficient,891,891.000000,match
+Table 5: savings rate as the instrument,Observations,6,coefficient,764,764.000000,match
+Table 5: savings rate as the instrument,Observations,7,coefficient,471,471.000000,match
+Table 5: savings rate as the instrument,Observations,8,coefficient,733,733.000000,match
+Table 5: savings rate as the instrument,Observations,9,coefficient,796,796.000000,match
+Table 5: savings rate as the instrument,Countries,1,coefficient,134,134.000000,match
+Table 5: savings rate as the instrument,Countries,2,coefficient,134,134.000000,match
+Table 5: savings rate as the instrument,Countries,3,coefficient,134,134.000000,match
+Table 5: savings rate as the instrument,Countries,4,coefficient,134,134.000000,match
+Table 5: savings rate as the instrument,Countries,5,coefficient,134,134.000000,match
+Table 5: savings rate as the instrument,Countries,6,coefficient,124,124.000000,match
+Table 5: savings rate as the instrument,Countries,7,coefficient,98,98.000000,match
+Table 5: savings rate as the instrument,Countries,8,coefficient,124,124.000000,match
+Table 5: savings rate as the instrument,Countries,9,coefficient,125,125.000000,match
+Table 5: savings rate as the instrument,First-stage R-squared,4,coefficient,0.96,0.961267,match
+Table 5: savings rate as the instrument,First-stage R-squared,5,coefficient,0.96,0.962340,match
+Table 5: savings rate as the instrument,First-stage R-squared,7,coefficient,0.98,0.980304,match
+Table 5: savings rate as the instrument,First-stage R-squared,8,coefficient,0.97,0.971710,match
+Table 5: savings rate as the instrument,First-stage R-squared,9,coefficient,0.97,0.967573,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",3,coefficient,0.376,0.375655,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",3,standard error,0.051,0.050954,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",5,coefficient,0.393,0.393138,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",5,standard error,0.057,0.057350,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",6,coefficient,0.478,0.478068,match
+Table 6: trade-weighted world income as the instrument,"Democracy, lagged",6,standard error,0.094,0.094127,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",1,coefficient,0.233,0.232847,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",1,standard error,0.013,0.012800,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",2,coefficient,0.038,0.038408,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",2,standard error,0.045,0.045182,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",3,coefficient,0.001,0.000962,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",3,standard error,0.034,0.034060,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",4,coefficient,-0.213,-0.212987,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",4,standard error,0.150,0.150208,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",5,coefficient,-0.120,-0.119645,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",5,standard error,0.105,0.105374,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",6,coefficient,-0.133,-0.133137,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",6,standard error,0.077,0.077203,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",7,coefficient,-0.202,-0.201904,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",7,standard error,0.130,0.130007,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",8,coefficient,-0.198,-0.198407,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",8,standard error,0.160,0.160096,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",9,coefficient,-0.217,-0.217324,match
+Table 6: trade-weighted world income as the instrument,"Log GDP per capita, lagged",9,standard error,0.149,0.148927,match
+Table 6: trade-weighted world income as the instrument,Trade-weighted democracy,7,coefficient,-0.137,-0.137324,match
+Table 6: trade-weighted world income as the instrument,Trade-weighted democracy,7,standard error,0.635,0.634644,match
+Table 6: trade-weighted world income as the instrument,First stage: democracy,5,coefficient,0.169,0.169114,match
+Table 6: trade-weighted world income as the instrument,First stage: democracy,5,standard error,0.063,0.062732,match
+Table 6: trade-weighted world income as the instrument,First stage: trade-weighted democracy,7,coefficient,-1.195,-1.194784,match
+Table 6: trade-weighted world income as the instrument,First stage: trade-weighted democracy,7,standard error,0.959,0.958884,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",4,coefficient,0.402,0.402377,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",4,standard error,0.083,0.082807,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",5,coefficient,0.421,0.420852,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",5,standard error,0.082,0.081713,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",7,coefficient,0.441,0.441178,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",7,standard error,0.070,0.070185,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",9,coefficient,0.529,0.529024,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-1",9,standard error,0.180,0.180076,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-2",8,coefficient,0.341,0.341205,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-2",8,standard error,0.090,0.090478,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-2",9,coefficient,-0.127,-0.127284,match
+Table 6: trade-weighted world income as the instrument,"First stage: world income, t-2",9,standard error,0.206,0.205732,match
+Table 6: trade-weighted world income as the instrument,Observations,1,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,2,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,3,coefficient,895,895.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,4,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,5,coefficient,895,895.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,6,coefficient,812,812.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,7,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,8,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Observations,9,coefficient,906,906.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,1,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,2,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,3,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,4,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,5,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,6,coefficient,122,122.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,7,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,8,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,Countries,9,coefficient,124,124.000000,match
+Table 6: trade-weighted world income as the instrument,First-stage R-squared,4,coefficient,0.95,0.954310,match
+Table 6: trade-weighted world income as the instrument,First-stage R-squared,5,coefficient,0.96,0.955372,match
+Table 6: trade-weighted world income as the instrument,First-stage R-squared,7,coefficient,0.95,0.954888,match
+Table 6: trade-weighted world income as the instrument,First-stage R-squared,8,coefficient,0.95,0.953669,match
+Table 6: trade-weighted world income as the instrument,First-stage R-squared,9,coefficient,0.95,0.954354,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",1,coefficient,0.487,0.487292,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",1,standard error,0.085,0.084680,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",2,coefficient,0.192,0.192298,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",2,standard error,0.119,0.119198,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",3,coefficient,0.439,0.439126,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",3,standard error,0.143,0.143175,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",5,coefficient,0.212,0.211509,match
+"Table 7, Panel A: 1875-2000, every 25 years","Democracy, lagged",5,standard error,0.140,0.140358,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",1,coefficient,0.116,0.116319,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",1,standard error,0.034,0.033556,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",2,coefficient,-0.020,-0.019685,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",2,standard error,0.093,0.092948,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",3,coefficient,-0.495,-0.494769,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",3,standard error,0.266,0.266069,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",4,coefficient,0.003,0.002976,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",4,standard error,0.092,0.092046,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",5,coefficient,0.074,0.073640,match
+"Table 7, Panel A: 1875-2000, every 25 years","Log GDP per capita, lagged",5,standard error,0.118,0.117517,match
+"Table 7, Panel A: 1875-2000, every 25 years",Observations,1,coefficient,150,150.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Observations,2,coefficient,150,150.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Observations,3,coefficient,125,125.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Observations,4,coefficient,150,150.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Observations,5,coefficient,78,78.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Countries,1,coefficient,25,25.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Countries,2,coefficient,25,25.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Countries,3,coefficient,25,25.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Countries,4,coefficient,25,25.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",Countries,5,coefficient,13,13.000000,match
+"Table 7, Panel A: 1875-2000, every 25 years",R-squared,1,coefficient,0.55,0.547048,match
+"Table 7, Panel A: 1875-2000, every 25 years",R-squared,2,coefficient,0.65,0.647725,match
+"Table 7, Panel A: 1875-2000, every 25 years",R-squared,4,coefficient,0.63,0.634258,match
+"Table 7, Panel A: 1875-2000, every 25 years",R-squared,5,coefficient,0.72,0.723885,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",1,coefficient,0.233,0.232695,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",1,standard error,0.070,0.070266,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",2,coefficient,-0.248,-0.248219,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",2,standard error,0.124,0.124104,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",3,coefficient,0.319,0.319416,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",3,standard error,0.148,0.148192,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",5,coefficient,-0.266,-0.265889,match
+"Table 7, Panel B: 1900-2000, every 50 years","Democracy, lagged",5,standard error,0.188,0.187752,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",1,coefficient,0.191,0.190931,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",1,standard error,0.043,0.042870,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",2,coefficient,0.039,0.038903,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",2,standard error,0.110,0.110007,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",3,coefficient,-0.411,-0.411264,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",3,standard error,0.194,0.194459,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",4,coefficient,-0.004,-0.003580,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",4,standard error,0.092,0.091561,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",5,coefficient,0.028,0.027719,match
+"Table 7, Panel B: 1900-2000, every 50 years","Log GDP per capita, lagged",5,standard error,0.222,0.222008,match
+"Table 7, Panel B: 1900-2000, every 50 years",Observations,1,coefficient,111,111.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Observations,2,coefficient,111,111.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Observations,3,coefficient,74,74.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Observations,4,coefficient,111,111.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Observations,5,coefficient,48,48.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Countries,1,coefficient,37,37.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Countries,2,coefficient,37,37.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Countries,3,coefficient,37,37.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Countries,4,coefficient,37,37.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",Countries,5,coefficient,16,16.000000,match
+"Table 7, Panel B: 1900-2000, every 50 years",R-squared,1,coefficient,0.49,0.486699,match
+"Table 7, Panel B: 1900-2000, every 50 years",R-squared,2,coefficient,0.72,0.718672,match
+"Table 7, Panel B: 1900-2000, every 50 years",R-squared,4,coefficient,0.70,0.700914,match
+"Table 7, Panel B: 1900-2000, every 50 years",R-squared,5,coefficient,0.69,0.685247,match

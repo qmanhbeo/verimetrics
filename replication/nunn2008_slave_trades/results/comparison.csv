@@ -1,0 +1,189 @@
+table,row,column,statistic,published,verimetrics,status
+"Table III: OLS, log income in 2000",ln(exports/area),1,coefficient,-0.112,-0.111937,match
+"Table III: OLS, log income in 2000",ln(exports/area),1,standard error,0.024,0.023803,match
+"Table III: OLS, log income in 2000",ln(exports/area),2,coefficient,-0.076,-0.076170,match
+"Table III: OLS, log income in 2000",ln(exports/area),2,standard error,0.029,0.029070,match
+"Table III: OLS, log income in 2000",ln(exports/area),3,coefficient,-0.108,-0.108040,match
+"Table III: OLS, log income in 2000",ln(exports/area),3,standard error,0.037,0.037062,match
+"Table III: OLS, log income in 2000",ln(exports/area),4,coefficient,-0.085,-0.085368,match
+"Table III: OLS, log income in 2000",ln(exports/area),4,standard error,0.035,0.034884,match
+"Table III: OLS, log income in 2000",ln(exports/area),5,coefficient,-0.103,-0.103248,match
+"Table III: OLS, log income in 2000",ln(exports/area),5,standard error,0.034,0.033867,match
+"Table III: OLS, log income in 2000",ln(exports/area),6,coefficient,-0.128,-0.127687,match
+"Table III: OLS, log income in 2000",ln(exports/area),6,standard error,0.034,0.034149,match
+"Table III: OLS, log income in 2000",Distance from equator,2,coefficient,0.016,0.015837,match
+"Table III: OLS, log income in 2000",Distance from equator,2,standard error,0.017,0.016693,match
+"Table III: OLS, log income in 2000",Distance from equator,3,coefficient,-0.005,-0.004952,match
+"Table III: OLS, log income in 2000",Distance from equator,3,standard error,0.020,0.020228,match
+"Table III: OLS, log income in 2000",Distance from equator,4,coefficient,0.019,0.019406,match
+"Table III: OLS, log income in 2000",Distance from equator,4,standard error,0.018,0.017555,match
+"Table III: OLS, log income in 2000",Distance from equator,5,coefficient,0.023,0.022811,match
+"Table III: OLS, log income in 2000",Distance from equator,5,standard error,0.017,0.016515,match
+"Table III: OLS, log income in 2000",Distance from equator,6,coefficient,0.006,0.006147,match
+"Table III: OLS, log income in 2000",Distance from equator,6,standard error,0.017,0.016883,match
+"Table III: OLS, log income in 2000",Longitude,2,coefficient,0.001,0.000499,DIFFERENT
+"Table III: OLS, log income in 2000",Longitude,2,standard error,0.005,0.005490,match
+"Table III: OLS, log income in 2000",Longitude,3,coefficient,-0.007,-0.006926,match
+"Table III: OLS, log income in 2000",Longitude,3,standard error,0.006,0.006202,match
+"Table III: OLS, log income in 2000",Longitude,4,coefficient,-0.004,-0.003815,match
+"Table III: OLS, log income in 2000",Longitude,4,standard error,0.006,0.005577,match
+"Table III: OLS, log income in 2000",Longitude,5,coefficient,-0.004,-0.003887,match
+"Table III: OLS, log income in 2000",Longitude,5,standard error,0.005,0.005285,match
+"Table III: OLS, log income in 2000",Longitude,6,coefficient,-0.009,-0.009410,match
+"Table III: OLS, log income in 2000",Longitude,6,standard error,0.006,0.005837,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,2,coefficient,-0.001,-0.000624,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,2,standard error,0.007,0.006680,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,3,coefficient,0.008,0.007900,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,3,standard error,0.008,0.008353,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,4,coefficient,0.0001,0.000130,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,4,standard error,0.007,0.006867,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,5,coefficient,-0.001,-0.000972,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,5,standard error,0.006,0.006395,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,6,coefficient,-0.002,-0.001790,match
+"Table III: OLS, log income in 2000",Lowest monthly rainfall,6,standard error,0.008,0.008014,match
+"Table III: OLS, log income in 2000",Avg max humidity,2,coefficient,0.009,0.009444,match
+"Table III: OLS, log income in 2000",Avg max humidity,2,standard error,0.012,0.011783,match
+"Table III: OLS, log income in 2000",Avg max humidity,3,coefficient,0.008,0.007895,match
+"Table III: OLS, log income in 2000",Avg max humidity,3,standard error,0.012,0.012131,match
+"Table III: OLS, log income in 2000",Avg max humidity,4,coefficient,0.009,0.009018,match
+"Table III: OLS, log income in 2000",Avg max humidity,4,standard error,0.012,0.011546,match
+"Table III: OLS, log income in 2000",Avg max humidity,5,coefficient,0.015,0.014790,match
+"Table III: OLS, log income in 2000",Avg max humidity,5,standard error,0.011,0.011003,match
+"Table III: OLS, log income in 2000",Avg max humidity,6,coefficient,0.013,0.012650,match
+"Table III: OLS, log income in 2000",Avg max humidity,6,standard error,0.010,0.010478,match
+"Table III: OLS, log income in 2000",Avg min temperature,2,coefficient,-0.019,-0.018864,match
+"Table III: OLS, log income in 2000",Avg min temperature,2,standard error,0.028,0.028350,match
+"Table III: OLS, log income in 2000",Avg min temperature,3,coefficient,-0.039,-0.039167,match
+"Table III: OLS, log income in 2000",Avg min temperature,3,standard error,0.028,0.028434,match
+"Table III: OLS, log income in 2000",Avg min temperature,4,coefficient,-0.005,-0.004914,match
+"Table III: OLS, log income in 2000",Avg min temperature,4,standard error,0.027,0.027392,match
+"Table III: OLS, log income in 2000",Avg min temperature,5,coefficient,-0.015,-0.015077,match
+"Table III: OLS, log income in 2000",Avg min temperature,5,standard error,0.026,0.026072,match
+"Table III: OLS, log income in 2000",Avg min temperature,6,coefficient,-0.037,-0.037034,match
+"Table III: OLS, log income in 2000",Avg min temperature,6,standard error,0.025,0.024972,match
+"Table III: OLS, log income in 2000",ln(coastline/area),2,coefficient,0.085,0.084657,match
+"Table III: OLS, log income in 2000",ln(coastline/area),2,standard error,0.039,0.038743,match
+"Table III: OLS, log income in 2000",ln(coastline/area),3,coefficient,0.092,0.091511,match
+"Table III: OLS, log income in 2000",ln(coastline/area),3,standard error,0.042,0.042109,match
+"Table III: OLS, log income in 2000",ln(coastline/area),4,coefficient,0.095,0.095374,match
+"Table III: OLS, log income in 2000",ln(coastline/area),4,standard error,0.042,0.042360,match
+"Table III: OLS, log income in 2000",ln(coastline/area),5,coefficient,0.082,0.082500,match
+"Table III: OLS, log income in 2000",ln(coastline/area),5,standard error,0.040,0.039696,match
+"Table III: OLS, log income in 2000",ln(coastline/area),6,coefficient,0.083,0.082959,match
+"Table III: OLS, log income in 2000",ln(coastline/area),6,standard error,0.037,0.036818,match
+"Table III: OLS, log income in 2000",Island indicator,4,coefficient,-0.398,-0.398341,match
+"Table III: OLS, log income in 2000",Island indicator,4,standard error,0.529,0.529057,match
+"Table III: OLS, log income in 2000",Island indicator,5,coefficient,-0.150,-0.150404,match
+"Table III: OLS, log income in 2000",Island indicator,5,standard error,0.516,0.516418,match
+"Table III: OLS, log income in 2000",Percent Islamic,4,coefficient,-0.008,-0.008417,match
+"Table III: OLS, log income in 2000",Percent Islamic,4,standard error,0.003,0.002868,match
+"Table III: OLS, log income in 2000",Percent Islamic,5,coefficient,-0.006,-0.005882,match
+"Table III: OLS, log income in 2000",Percent Islamic,5,standard error,0.003,0.003027,match
+"Table III: OLS, log income in 2000",Percent Islamic,6,coefficient,-0.003,-0.002880,match
+"Table III: OLS, log income in 2000",Percent Islamic,6,standard error,0.003,0.003128,match
+"Table III: OLS, log income in 2000",French legal origin,4,coefficient,0.755,0.755125,match
+"Table III: OLS, log income in 2000",French legal origin,4,standard error,0.503,0.503418,match
+"Table III: OLS, log income in 2000",French legal origin,5,coefficient,0.643,0.642707,match
+"Table III: OLS, log income in 2000",French legal origin,5,standard error,0.470,0.469869,match
+"Table III: OLS, log income in 2000",French legal origin,6,coefficient,-0.141,-0.141316,match
+"Table III: OLS, log income in 2000",French legal origin,6,standard error,0.734,0.733767,match
+"Table III: OLS, log income in 2000",North Africa indicator,4,coefficient,0.382,0.381804,match
+"Table III: OLS, log income in 2000",North Africa indicator,4,standard error,0.484,0.483677,match
+"Table III: OLS, log income in 2000",North Africa indicator,5,coefficient,-0.304,-0.303942,match
+"Table III: OLS, log income in 2000",North Africa indicator,5,standard error,0.517,0.516608,match
+"Table III: OLS, log income in 2000",ln(gold prod/pop),5,coefficient,0.011,0.010970,match
+"Table III: OLS, log income in 2000",ln(gold prod/pop),5,standard error,0.017,0.017300,match
+"Table III: OLS, log income in 2000",ln(gold prod/pop),6,coefficient,0.014,0.014458,match
+"Table III: OLS, log income in 2000",ln(gold prod/pop),6,standard error,0.015,0.015444,match
+"Table III: OLS, log income in 2000",ln(oil prod/pop),5,coefficient,0.078,0.078000,match
+"Table III: OLS, log income in 2000",ln(oil prod/pop),5,standard error,0.027,0.027238,match
+"Table III: OLS, log income in 2000",ln(oil prod/pop),6,coefficient,0.088,0.087931,match
+"Table III: OLS, log income in 2000",ln(oil prod/pop),6,standard error,0.025,0.024924,match
+"Table III: OLS, log income in 2000",ln(diamond prod/pop),5,coefficient,-0.039,-0.039200,match
+"Table III: OLS, log income in 2000",ln(diamond prod/pop),5,standard error,0.043,0.043372,match
+"Table III: OLS, log income in 2000",ln(diamond prod/pop),6,coefficient,-0.048,-0.048391,match
+"Table III: OLS, log income in 2000",ln(diamond prod/pop),6,standard error,0.041,0.041108,match
+"Table III: OLS, log income in 2000",Observations,1,coefficient,52,52.000000,match
+"Table III: OLS, log income in 2000",Observations,2,coefficient,52,52.000000,match
+"Table III: OLS, log income in 2000",Observations,3,coefficient,42,42.000000,match
+"Table III: OLS, log income in 2000",Observations,4,coefficient,52,52.000000,match
+"Table III: OLS, log income in 2000",Observations,5,coefficient,52,52.000000,match
+"Table III: OLS, log income in 2000",Observations,6,coefficient,42,42.000000,match
+"Table III: OLS, log income in 2000",R-squared,1,coefficient,0.51,0.504999,DIFFERENT
+"Table III: OLS, log income in 2000",R-squared,2,coefficient,0.60,0.601057,match
+"Table III: OLS, log income in 2000",R-squared,3,coefficient,0.63,0.633091,match
+"Table III: OLS, log income in 2000",R-squared,4,coefficient,0.71,0.709304,match
+"Table III: OLS, log income in 2000",R-squared,5,coefficient,0.77,0.773331,match
+"Table III: OLS, log income in 2000",R-squared,6,coefficient,0.80,0.797335,match
+"Table IV: 2SLS, second stage",ln(exports/area),1,coefficient,-0.208,-0.207941,match
+"Table IV: 2SLS, second stage",ln(exports/area),1,standard error,0.053,0.053008,match
+"Table IV: 2SLS, second stage",ln(exports/area),2,coefficient,-0.201,-0.201396,match
+"Table IV: 2SLS, second stage",ln(exports/area),2,standard error,0.047,0.047204,match
+"Table IV: 2SLS, second stage",ln(exports/area),3,coefficient,-0.286,-0.285659,match
+"Table IV: 2SLS, second stage",ln(exports/area),3,standard error,0.153,0.152702,match
+"Table IV: 2SLS, second stage",ln(exports/area),4,coefficient,-0.248,-0.221238,DIFFERENT
+"Table IV: 2SLS, second stage",ln(exports/area),4,standard error,0.071,0.076372,DIFFERENT
+"Table IV: 2SLS, second stage",F-statistic,1,coefficient,15.4,15.388762,match
+"Table IV: 2SLS, second stage",F-statistic,2,coefficient,4.32,4.322303,match
+"Table IV: 2SLS, second stage",F-statistic,3,coefficient,1.73,1.702578,DIFFERENT
+"Table IV: 2SLS, second stage",F-statistic,4,coefficient,2.17,2.942826,DIFFERENT
+"Table IV: 2SLS, second stage",Observations,1,coefficient,52,52.000000,match
+"Table IV: 2SLS, second stage",Observations,2,coefficient,52,52.000000,match
+"Table IV: 2SLS, second stage",Observations,3,coefficient,52,52.000000,match
+"Table IV: 2SLS, second stage",Observations,4,coefficient,42,42.000000,match
+"Table IV: 2SLS, second stage","Hausman test, p-value",1,coefficient,0.02,0.022734,match
+"Table IV: 2SLS, second stage","Hausman test, p-value",2,coefficient,0.01,0.005794,match
+"Table IV: 2SLS, second stage","Hausman test, p-value",3,coefficient,0.02,0.023847,match
+"Table IV: 2SLS, second stage","Hausman test, p-value",4,coefficient,0.04,0.036239,match
+"Table IV: 2SLS, second stage","Sargan test, p-value",1,coefficient,0.18,0.180146,match
+"Table IV: 2SLS, second stage","Sargan test, p-value",2,coefficient,0.30,0.299308,match
+"Table IV: 2SLS, second stage","Sargan test, p-value",3,coefficient,0.65,0.652558,match
+"Table IV: 2SLS, second stage","Sargan test, p-value",4,coefficient,0.51,0.510104,match
+"Table IV: first stage, slave exports",Atlantic distance,1,coefficient,-1.31,-1.313994,match
+"Table IV: first stage, slave exports",Atlantic distance,1,standard error,0.357,0.356775,match
+"Table IV: first stage, slave exports",Atlantic distance,2,coefficient,-1.74,-1.741358,match
+"Table IV: first stage, slave exports",Atlantic distance,2,standard error,0.425,0.424562,match
+"Table IV: first stage, slave exports",Atlantic distance,3,coefficient,-1.32,-1.316259,match
+"Table IV: first stage, slave exports",Atlantic distance,3,standard error,0.761,0.760734,match
+"Table IV: first stage, slave exports",Atlantic distance,4,coefficient,-1.69,-1.685610,match
+"Table IV: first stage, slave exports",Atlantic distance,4,standard error,0.680,0.679835,match
+"Table IV: first stage, slave exports",Indian distance,1,coefficient,-1.10,-1.095436,match
+"Table IV: first stage, slave exports",Indian distance,1,standard error,0.380,0.379776,match
+"Table IV: first stage, slave exports",Indian distance,2,coefficient,-1.43,-1.426152,match
+"Table IV: first stage, slave exports",Indian distance,2,standard error,0.531,0.530979,match
+"Table IV: first stage, slave exports",Indian distance,3,coefficient,-1.08,-1.080988,match
+"Table IV: first stage, slave exports",Indian distance,3,standard error,0.697,0.697271,match
+"Table IV: first stage, slave exports",Indian distance,4,coefficient,-1.57,-1.570354,match
+"Table IV: first stage, slave exports",Indian distance,4,standard error,0.801,0.800705,match
+"Table IV: first stage, slave exports",Saharan distance,1,coefficient,-2.43,-2.434872,match
+"Table IV: first stage, slave exports",Saharan distance,1,standard error,0.823,0.823055,match
+"Table IV: first stage, slave exports",Saharan distance,2,coefficient,-3.00,-3.001104,match
+"Table IV: first stage, slave exports",Saharan distance,2,standard error,1.05,1.049388,match
+"Table IV: first stage, slave exports",Saharan distance,3,coefficient,-1.14,-1.139266,match
+"Table IV: first stage, slave exports",Saharan distance,3,standard error,1.59,1.594564,match
+"Table IV: first stage, slave exports",Saharan distance,4,coefficient,-4.08,-4.075630,match
+"Table IV: first stage, slave exports",Saharan distance,4,standard error,1.55,1.551796,match
+"Table IV: first stage, slave exports",Red Sea distance,1,coefficient,-0.002,-0.001860,match
+"Table IV: first stage, slave exports",Red Sea distance,1,standard error,0.710,0.710406,match
+"Table IV: first stage, slave exports",Red Sea distance,2,coefficient,-0.152,-0.152069,match
+"Table IV: first stage, slave exports",Red Sea distance,2,standard error,0.813,0.812750,match
+"Table IV: first stage, slave exports",Red Sea distance,3,coefficient,-1.22,-1.221436,match
+"Table IV: first stage, slave exports",Red Sea distance,3,standard error,1.82,1.819859,match
+"Table IV: first stage, slave exports",Red Sea distance,4,coefficient,2.13,2.129656,match
+"Table IV: first stage, slave exports",Red Sea distance,4,standard error,2.40,2.403781,match
+"Table IV: first stage, slave exports",F-statistic,1,coefficient,4.55,4.545373,match
+"Table IV: first stage, slave exports",F-statistic,2,coefficient,2.38,2.383071,match
+"Table IV: first stage, slave exports",F-statistic,3,coefficient,1.82,1.824187,match
+"Table IV: first stage, slave exports",F-statistic,4,coefficient,4.01,4.011736,match
+Table A.2: robustness,Exports by population,1,coefficient,-0.103,-0.102933,match
+Table A.2: robustness,Exports by population,1,standard error,0.035,0.035295,match
+Table A.2: robustness,Exports by population,2,coefficient,0.77,0.768687,match
+Table A.2: robustness,Without countries with no exports,1,coefficient,-0.104,-0.104037,match
+Table A.2: robustness,Without countries with no exports,1,standard error,0.041,0.041281,match
+Table A.2: robustness,Without countries with no exports,2,coefficient,0.84,0.835546,match
+Table A.2: robustness,"Without North Africa, islands, GNQ, LSO, SWZ, ZAF",1,coefficient,-0.140,-0.139889,match
+Table A.2: robustness,"Without North Africa, islands, GNQ, LSO, SWZ, ZAF",1,standard error,0.040,0.040082,match
+Table A.2: robustness,"Without North Africa, islands, GNQ, LSO, SWZ, ZAF",2,coefficient,0.70,0.694986,DIFFERENT
+Table A.2: robustness,Region effects,1,coefficient,-0.099,-0.098579,match
+Table A.2: robustness,Region effects,1,standard error,0.036,0.035918,match
+Table A.2: robustness,Region effects,2,coefficient,0.80,0.798153,match
